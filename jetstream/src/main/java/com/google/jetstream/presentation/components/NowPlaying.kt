@@ -298,17 +298,22 @@ fun NowPlayingBar(
             ),
             contentPadding = PaddingValues(0.dp),
         ) {
-            Icon(
-                imageVector = if (playback.isPlaying) {
-                    Icons.Rounded.Pause
-                } else {
-                    Icons.Rounded.PlayArrow
-                },
-                contentDescription = stringResource(
-                    if (playback.isPlaying) R.string.pause else R.string.play,
-                ),
-                modifier = Modifier.size(26.dp),
-            )
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = if (playback.isPlaying) {
+                        Icons.Rounded.Pause
+                    } else {
+                        Icons.Rounded.PlayArrow
+                    },
+                    contentDescription = stringResource(
+                        if (playback.isPlaying) R.string.pause else R.string.play,
+                    ),
+                    modifier = Modifier.size(26.dp),
+                )
+            }
         }
         IconButton(
             onClick = onNext,
@@ -358,13 +363,18 @@ private fun PlayerControls(
             ),
             contentPadding = PaddingValues(0.dp),
         ) {
-            Icon(
-                imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                contentDescription = stringResource(
-                    if (isPlaying) R.string.pause else R.string.play,
-                ),
-                modifier = Modifier.size(32.dp),
-            )
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                    contentDescription = stringResource(
+                        if (isPlaying) R.string.pause else R.string.play,
+                    ),
+                    modifier = Modifier.size(32.dp),
+                )
+            }
         }
 
         IconButton(
