@@ -1,0 +1,58 @@
+#EXTM3U
+
+## FIP:
+#EXTINF:-1 tvg-logo="https://res.cloudinary.com/devfred/image/upload/cover/fip-electro.jpg" group-title="Electro",Fip Electro
+https://icecast.radiofrance.fr/fipelectro-hifi.aac?id=radiofrance
+
+#EXTINF:-1 tvg-logo="https://res.cloudinary.com/devfred/image/upload/cover/fip-rock.jpg" group-title="Rock",Fip Rock
+https://icecast.radiofrance.fr/fiprock-hifi.aac?id=radiofrance
+
+#EXTINF:-1 tvg-logo="https://res.cloudinary.com/devfred/image/upload/cover/fip-hifi.png" group-title="Hi-Fi",Fip Hi-Fi
+https://icecast.radiofrance.fr/fip-hifi.aac?id=radiofrance
+
+## LINN:
+#EXTINF:-1 tvg-logo="https://res.cloudinary.com/devfred/image/upload/cover/linn-jazz.png" group-title="Jazz",Linn Jazz
+http://radio.linn.co.uk:8000/autodj
+
+#EXTINF:-1 tvg-logo="https://res.cloudinary.com/devfred/image/upload/linn-classic.png" group-title="Classic",Linn Classic
+http://radio.linn.co.uk:8004/autodj
+
+#EXTINF:-1 tvg-logo="https://res.cloudinary.com/devfred/image/upload/linn.png" group-title="Hi-Fi",Linn
+http://radio.linn.co.uk:8003/autodj
+
+## NAIM:
+#EXTINF:-1 tvg-logo="https://res.cloudinary.com/devfred/image/upload/cover/naim-classic.png" group-title="Classic",Naim Classic
+http://mscp3.live-streams.nl:8250/class-flac.flac
+
+#EXTINF:-1 tvg-logo="https://res.cloudinary.com/devfred/image/upload/cover/naim-jazz.png" group-title="Jazz",Naim Jazz
+http://mscp3.live-streams.nl:8250/class-flac.flac
+
+#EXTINF:-1 tvg-logo="https://res.cloudinary.com/devfred/image/upload/naim.png" group-title="Hi-Fi",Naim
+http://mscp3.live-streams.nl:8250/class-flac.flac
+
+## OTHER:
+#EXTINF:-1 tvg-logo="https://res.cloudinary.com/devfred/image/upload/cover/octave-records.png" group-title="Hi-Fi",Octave Records
+https://octaverecords.out.airtime.pro/octaverecords_a
+
+#EXTINF:-1 tvg-logo="https://res.cloudinary.com/devfred/image/upload/cover/celtic-music-radio.png" group-title="Hi-Fi",Celtic Music Radio
+https://ukwesta.streaming.broadcast.radio/celtic
+
+#EXTINF:-1 tvg-logo="https://res.cloudinary.com/devfred/image/upload/cover/8-ball.png" group-title="Hi-Fi",8 Ball Radio
+https://eightball.out.airtime.pro/eightball_a
+
+#EXTINF:-1 tvg-logo="https://res.cloudinary.com/devfred/image/upload/cover/defcon256.png" group-title="Hi-Fi",DEF CON Radio
+http://ice4.somafm.com/defcon-128-mp3
+
+#EXTINF:-1 tvg-logo="https://res.cloudinary.com/devfred/image/upload/dbr.png" group-title="Hi-Fi",Deviant Behavior Radio
+https://global2.citrus3.com:8366/stream
+
+#EXTINF:-1 tvg-logo="https://res.cloudinary.com/devfred/image/upload/radioparadise.png" group-title="Hi-Fi",Radio Paradise
+http://stream.radioparadise.com/aac-320
+
+#EXTINF:-1 tvg-logo="https://res.cloudinary.com/devfred/image/upload/naxi-80e.jpg" group-title="Hi-Fi",Naxi 80
+https://naxidigital-80s128ssl.streaming.rs:8042/;stream.nsv
+
+#EXTINF:-1 tvg-logo="https://res.cloudinary.com/devfred/image/upload/naxi-exyu.jpg" group-title="Hi-Fi",Naxi ExYu
+https://naxidigital-exyu128ssl.streaming.rs:8242/;stream.nsv
+
+
