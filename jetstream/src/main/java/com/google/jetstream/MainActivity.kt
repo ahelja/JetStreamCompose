@@ -32,13 +32,16 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
-        requestNotificationPermissionIfNeeded()
 
         setContent {
             JetStreamTheme {
                 RadioApp()
             }
         }
+
+        // Ask only after the UI is on screen, so the system dialog does not
+        // interrupt the splash screen.
+        window.decorView.post { requestNotificationPermissionIfNeeded() }
     }
 
     private fun requestNotificationPermissionIfNeeded() {
