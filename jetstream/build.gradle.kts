@@ -16,20 +16,24 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
-    alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.compose.compiler)
-    alias(libs.plugins.hilt)
-    alias(libs.plugins.ksp)
-    alias(libs.plugins.androidx.baselineprofile)
 }
 
 kotlin {
     jvmToolchain(17)
 }
 
+// radio.m3u is the single source of truth for the stations. It is copied into
+// the APK assets at build time so the app always ships the playlist in the
+// repository root.
+val radioAssetsDir = layout.buildDirectory.dir("generated/radioAssets")
+val copyRadioPlaylist = tasks.register<Copy>("copyRadioPlaylist") {
+    from(rootProject.layout.projectDirectory.file("radio.m3u"))
+    into(radioAssetsDir)
+}
+
 android {
     namespace = "com.google.jetstream"
-    // Needed for latest androidx snapshot build
     compileSdk = 35
 
     defaultConfig {
@@ -45,6 +49,8 @@ android {
         }
     }
 
+    sourceSets["main"].assets.srcDir(radioAssetsDir)
+
     buildTypes {
         getByName("release") {
             isMinifyEnabled = true
@@ -57,7 +63,6 @@ android {
     }
     buildFeatures {
         compose = true
-        buildConfig = true
     }
 
     packaging {
@@ -71,6 +76,10 @@ android {
     }
 }
 
+tasks.named("preBuild") {
+    dependsOn(copyRadioPlaylist)
+}
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -79,42 +88,26 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui.tooling.preview)
 
-    // extra material icons
-    implementation(libs.androidx.material.icons.extended)
-
     // Material components optimized for TV apps
     implementation(libs.androidx.tv.material)
+    implementation(libs.androidx.material.icons.extended)
 
     // ViewModel in Compose
     implementation(libs.androidx.lifecycle.viewmodel.compose)
 
-    // Compose Navigation
-    implementation(libs.androidx.navigation.compose)
-
-    // Coil
+    // Artwork loading
     implementation(libs.coil.compose)
 
-    // JSON parser
-    implementation(libs.kotlinx.serialization)
-
-    // Media3
+    // Streaming playback and background media session
     implementation(libs.androidx.media3.exoplayer)
-    implementation(libs.androidx.media3.ui)
+    implementation(libs.androidx.media3.session)
 
     // SplashScreen
     implementation(libs.androidx.core.splashscreen)
 
-    // Hilt
-    implementation(libs.hilt.android)
-    implementation(libs.androidx.hilt.navigation.compose)
-    ksp(libs.hilt.compiler)
-
-    // Baseline profile installer
-    implementation(libs.androidx.profileinstaller)
-
     // Compose Previews
     debugImplementation(libs.androidx.compose.ui.tooling)
 
-    // For baseline profile generation
-    baselineProfile(project(":benchmark"))
+    // Playlist parser tests
+    testImplementation(libs.junit4)
 }

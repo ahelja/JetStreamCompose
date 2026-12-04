@@ -28,6 +28,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "JetStream"
+rootProject.name = "JetStreamRadio"
 include(":jetstream")
-include(":benchmark")

@@ -15,19 +15,8 @@
  */
 
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
-/*
-    Please refer to the following URL for the details of
-    "can't be called in this context by implicit receiver" errors,
-    which will be fixed with Gradle 8.1 or later.  
-
-    https://youtrack.jetbrains.com/issue/KTIJ-19369/
- */
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.kotlin.android) apply false
-    alias(libs.plugins.kotlin.serialization) apply false
     alias(libs.plugins.compose.compiler) apply false
-    alias(libs.plugins.android.test) apply false
-    alias(libs.plugins.hilt) apply false
-    alias(libs.plugins.ksp) apply false
 }
