@@ -5,6 +5,16 @@ Compose in Android TV. Each sample demonstrates different use cases, complexity 
 
 For more information, please [read the documentation](https://developer.android.com/jetpack/androidx/releases/tv)
 
+## Build for Xiaomi MiTV-AFKR0 ("jaws") with GitHub Codespaces
+
+This fork includes a `Makefile` that installs JDK 17 + Android SDK, builds the
+APK and verifies it is compatible with the 32-bit `armeabi-v7a` userspace of the
+MiTV-AFKR0 (Xiaomi TV Box S 2nd Gen). See [CODESPACES.md](CODESPACES.md).
+
+```bash
+make codespace   # setup + build + ABI check
+```
+
 💻 Requirements
 ------------
 To try out these sample apps, you need to use [Android Studio](https://developer.android.com/studio).
