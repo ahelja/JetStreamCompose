@@ -42,7 +42,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Button
@@ -321,23 +320,6 @@ fun NowPlayingBar(
                 modifier = Modifier.size(24.dp),
             )
         }
-    }
-}
-
-@Composable
-private fun NowPlayingArtwork(
-    station: RadioStation,
-    size: Dp,
-) {
-    Box(
-        modifier = Modifier
-            .size(size)
-            .clip(RoundedCornerShape(24.dp)),
-    ) {
-        StationArtwork(
-            station = station,
-            modifier = Modifier.fillMaxSize(),
-        )
     }
 }
 

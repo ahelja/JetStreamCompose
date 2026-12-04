@@ -40,7 +40,7 @@ make build
 L'APK viene copiato in:
 
 ```
-dist/JetStream-armeabi-v7a-debug.apk
+dist/JetStreamRadio-armeabi-v7a-debug.apk
 ```
 
 Altri comandi utili:
@@ -66,7 +66,7 @@ scegli **Download**.
 Oppure, dal terminale del tuo computer (con GitHub CLI configurata):
 
 ```bash
-gh codespace cp -e 'remote:/workspaces/JetStreamCompose/dist/JetStream-armeabi-v7a-debug.apk' .
+gh codespace cp -e 'remote:/workspaces/JetStreamCompose/dist/JetStreamRadio-armeabi-v7a-debug.apk' .
 ```
 
 Il percorso esatto viene stampato da `make build`.
@@ -79,7 +79,7 @@ utilizzabile da lì. Scarica l'APK e installalo in uno di questi modi:
 - abilita il debug ADB sulla TV e, da un computer sulla stessa rete:
   ```bash
   adb connect <IP-TERRASTRE>:5555
-  adb install -r JetStream-armeabi-v7a-debug.apk
+  adb install -r JetStreamRadio-armeabi-v7a-debug.apk
   ```
 - oppure usa un'app di sideload / una chiavetta USB.
 

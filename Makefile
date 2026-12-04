@@ -1,5 +1,5 @@
 # =============================================================================
-#  JetStream (Android TV) - build per Xiaomi MiTV-AFKR0 "jaws"
+#  JetStream Radio (Android TV) - build per Xiaomi MiTV-AFKR0 "jaws"
 #
 #  Il MiTV-AFKR0 (Xiaomi TV Box S 2nd Gen) ha SoC/kernel 64-bit ma userspace
 #  Android a 32 bit:  ro.product.cpu.abi = armeabi-v7a  (Android 11 / API 30).
@@ -29,7 +29,7 @@ SHELL := /bin/bash
 # Configurazione
 # -----------------------------------------------------------------------------
 APP_MODULE   := jetstream
-APP_NAME     := JetStream
+APP_NAME     := JetStreamRadio
 DIST_DIR     := dist
 DEVICE_MODEL := MiTV-AFKR0 (jaws)
 DEVICE_ABI   := armeabi-v7a
@@ -340,7 +340,7 @@ doctor:
 .PHONY: clean distclean
 clean:
 	@echo "==> Pulizia output di build..."
-	@rm -rf "$(DIST_DIR)" "$(APP_MODULE)/build" "benchmark/build" "build" ".gradle" ".kotlin"
+	@rm -rf "$(DIST_DIR)" "$(APP_MODULE)/build" "build" ".gradle" ".kotlin"
 	@echo "    Fatto (le cache di ~/.gradle restano)."
 
 distclean: clean

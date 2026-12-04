@@ -15,7 +15,8 @@ https://www.apache.org/licenses/LICENSE-2.0
  limitations under the License.
 -->
 
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-feature
         android:name="android.software.leanback"
@@ -39,6 +40,7 @@ https://www.apache.org/licenses/LICENSE-2.0
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.App.Starting"
         android:usesCleartextTraffic="true">
@@ -59,7 +61,8 @@ https://www.apache.org/licenses/LICENSE-2.0
             android:name=".playback.RadioPlaybackService"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback"
-            android:label="@string/app_name">
+            android:label="@string/app_name"
+            tools:ignore="ExportedService">
             <intent-filter>
                 <action android:name="androidx.media3.session.MediaSessionService" />
             </intent-filter>

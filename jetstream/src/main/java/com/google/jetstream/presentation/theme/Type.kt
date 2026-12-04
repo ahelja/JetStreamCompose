@@ -39,13 +39,6 @@ private val Inter = FontFamily(
     )
 )
 
-val LexendExa = FontFamily(
-    fonts = listOf(
-        Font(R.font.lexend_exa_medium, weight = FontWeight.Medium),
-    )
-)
-
-// Set of Material typography styles to start with
 val Typography = Typography(
     displayLarge = TextStyle(
         fontSize = 57.sp,

@@ -14,7 +14,7 @@ https://www.apache.org/licenses/LICENSE-2.0
  limitations under the License.
 -->
 
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">JetStream Radio</string>
     <string name="radio_brand">JETSTREAM RADIO</string>
     <string name="radio_tagline">Radio live, sempre in onda</string>
@@ -34,13 +34,12 @@ https://www.apache.org/licenses/LICENSE-2.0
     <string name="loading_stations">Caricamento stazioni…</string>
     <string name="loading_stations_hint">Lettura della playlist radio.m3u</string>
     <string name="playlist_error_title">Playlist non disponibile</string>
-    <string name="playlist_error_message">Non è stato possibile leggere radio.m3u. Controlla il file e riprova.</string>
+    <string name="playlist_error_message" tools:ignore="Typos">Non è stato possibile leggere radio.m3u. Controlla il file e riprova.</string>
     <string name="playback_error">Impossibile riprodurre questa stazione.</string>
     <string name="playback_error_hint">Controlla la connessione e riprova.</string>
     <string name="buffering">Connessione allo stream…</string>
     <string name="playing">In riproduzione</string>
     <string name="paused">In pausa</string>
-    <string name="ready">Pronto</string>
     <string name="live">LIVE</string>
     <string name="play">Riproduci</string>
     <string name="pause">Pausa</string>

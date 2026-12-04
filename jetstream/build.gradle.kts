@@ -80,6 +80,10 @@ tasks.named("preBuild") {
     dependsOn(copyRadioPlaylist)
 }
 
+tasks.withType<Test>().configureEach {
+    systemProperty("radio.playlist.path", rootProject.file("radio.m3u").absolutePath)
+}
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

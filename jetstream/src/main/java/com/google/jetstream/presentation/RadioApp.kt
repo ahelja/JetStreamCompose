@@ -65,7 +65,6 @@ import androidx.tv.material3.Text
 import com.google.jetstream.R
 import com.google.jetstream.data.RadioStation
 import com.google.jetstream.presentation.components.BufferingDots
-import com.google.jetstream.presentation.components.EqualizerBars
 import com.google.jetstream.presentation.components.NowPlayingBar
 import com.google.jetstream.presentation.components.NowPlayingPanel
 import com.google.jetstream.presentation.components.StationCard
@@ -447,7 +446,7 @@ private fun StationGrid(
     }
 
     LazyVerticalGrid(
-        columns = GridCells.Adaptive(minSize = 176.dp),
+        columns = GridCells.Adaptive(minSize = 160.dp),
         modifier = modifier.fillMaxWidth(),
         contentPadding = PaddingValues(top = 8.dp, bottom = 8.dp, end = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(16.dp),

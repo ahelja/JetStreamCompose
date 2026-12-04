@@ -1,9 +1,29 @@
 package com.google.jetstream.data
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 
 class RadioPlaylistParserTest {
+
+    @Test
+    fun parsesTheRealRadioM3uPlaylist() {
+        val path = checkNotNull(System.getProperty("radio.playlist.path")) {
+            "radio.playlist.path system property is missing"
+        }
+        val stations = RadioPlaylistParser.parse(File(path).readText())
+
+        assertTrue(stations.size >= 10)
+        assertEquals(stations.size, stations.map { it.id }.distinct().size)
+        assertTrue(
+            stations.all { station ->
+                station.name.isNotBlank() &&
+                    station.group.isNotBlank() &&
+                    station.streamUrl.startsWith("http")
+            },
+        )
+    }
 
     @Test
     fun parsesExtendedM3uEntries() {

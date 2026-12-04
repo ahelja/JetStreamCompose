@@ -1,71 +1,78 @@
-# Jetpack Compose for TVSamples
+# JetStream Radio
 
-This repository contains a set of individual Android Studio projects to help you learn about
-Compose in Android TV. Each sample demonstrates different use cases, complexity levels and APIs.
+Player audio per Android TV e Android, costruito con Jetpack Compose for TV e
+Media3/ExoPlayer.
 
-For more information, please [read the documentation](https://developer.android.com/jetpack/androidx/releases/tv)
+L'app trasforma la playlist [`radio.m3u`](./radio.m3u) del repository nel
+catalogo delle stazioni: non esiste un database separato. La playlist viene
+copiata negli asset dell'APK a ogni build, quindi per aggiungere, rimuovere o
+cambiare una stazione basta modificare `radio.m3u`.
 
-## Build for Xiaomi MiTV-AFKR0 ("jaws") with GitHub Codespaces
+## Funzionalità
 
-This fork includes a `Makefile` that installs JDK 17 + Android SDK, builds the
-APK and verifies it is compatible with the 32-bit `armeabi-v7a` userspace of the
-MiTV-AFKR0 (Xiaomi TV Box S 2nd Gen). See [CODESPACES.md](CODESPACES.md).
+- Catalogo delle stazioni letto da `radio.m3u` (nome, URL dello stream, logo,
+  genere).
+- Filtro per genere e griglia delle stazioni ottimizzata per il telecomando TV.
+- Riproduzione streaming con ExoPlayer (AAC, MP3, FLAC, HTTP/HTTPS).
+- Controlli play/pausa, stazione successiva e precedente, con coda circolare.
+- Riproduzione in background tramite `MediaSessionService`, con notifica media
+  e controlli di sistema.
+- Gestione di buffering ed errori di rete con azione "Riprova".
+- Layout adattivo: pannello "Ora in onda" su schermi larghi, barra compatta
+  inferiore su telefoni e tablet.
 
-```bash
-make codespace   # setup + build + ABI check
+## Formato della playlist
+
+Ogni stazione è composta da una riga `#EXTINF` con gli attributi `group-title`
+e `tvg-logo`, seguita dall'URL dello stream:
+
+```m3u
+#EXTM3U
+
+#EXTINF:-1 tvg-logo="https://example.com/cover.jpg" group-title="Jazz",Linn Jazz
+http://radio.linn.co.uk:8000/autodj
 ```
 
-💻 Requirements
-------------
-To try out these sample apps, you need to use [Android Studio](https://developer.android.com/studio).
-You can clone this repository or import the
-project from Android Studio following the steps
-[here](https://developer.android.com/jetpack/compose/setup#sample).
+Se `group-title` manca, viene usato il titolo della sezione `## Nome:` che
+precede la stazione. Le stazioni che condividono lo stesso URL restano voci
+separate.
 
-🧬 Samples
-------------
+## Build
 
-### JetStream
+Requisiti: JDK 17 e Android SDK 35.
 
-A sample media streaming app that demonstrates the use of TV Compose with a typical Material app and
-real-world architecture.
+```bash
+./gradlew :jetstream:assembleDebug
+```
 
-* Dark themed
-* Showcases
-  * TabRow
-  * Carousel
-  * TvLazyRow
-  * ImmersiveList
-  * TvLazyColumn
-  * Tv Material Surface
-  * TvVerticalGrid
-  * Tv Material Cards
-  * Buttons
-  * Icon
-  * Text
-  * Chips
-  * ListItem
-  * Switch
-  * Dialogs
+L'APK viene generato in
+`jetstream/build/outputs/apk/debug/jetstream-debug.apk`.
 
-## Screenshots
+Per la build pensata per Xiaomi MiTV-AFKR0 / GitHub Codespaces:
 
-![List of screenshots from the JetStream sample application](./Screenshots.png)
+```bash
+make codespace   # setup + build + verifica ABI
+```
 
-## Performance
+## Test
 
-### Benchmarks
+Il parser della playlist ha unit test JVM:
 
-The `benchmarks` module contains sample tests written using [`Macrobenchmark`](https://developer.android.com/studio/profile/macrobenchmark) library. It also contains the test to generate the baseline profile for JetStream app.
+```bash
+./gradlew :jetstream:testDebugUnitTest
+```
 
-### Baseline profiles
+## Struttura
 
-The baseline profile for this app is located at [`jetstream/src/main/baseline-prof.txt`](jetstream/src/main/baseline-prof.txt). It contains rules that enable AOT compilation of the critical user path taken during app launch. To learn more about baseline profiles, read [here](https://developer.android.com/studio/profile/baselineprofiles).
+```
+radio.m3u                          playlist / database delle stazioni
+jetstream/src/main/java/.../data   parser, modello e repository della playlist
+jetstream/src/main/java/.../playback   MediaSessionService + ExoPlayer
+jetstream/src/main/java/.../presentation   UI Compose TV, ViewModel e componenti
+```
 
-For more details on how to generate & apply baseline profiles, check [this document](baseline-profiles.md).
+## Licenza
 
-
-## License
 ```
 Copyright 2023 Google LLC
 
