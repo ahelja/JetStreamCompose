@@ -3,15 +3,16 @@
 Player audio per Android TV e Android, costruito con Jetpack Compose for TV e
 Media3/ExoPlayer.
 
-L'app trasforma la playlist [`radio.m3u`](./radio.m3u) del repository nel
-catalogo delle stazioni: non esiste un database separato. La playlist viene
-copiata negli asset dell'APK a ogni build, quindi per aggiungere, rimuovere o
-cambiare una stazione basta modificare `radio.m3u`.
+L'app trasforma una playlist M3U remota nel catalogo delle stazioni: non esiste
+un database separato. Al primo avvio l'utente inserisce l'URL del proprio file
+`.m3u`; l'indirizzo viene salvato nelle preferenze dell'app e riutilizzato ai
+riavvii. Può essere modificato in qualsiasi momento dall'icona delle impostazioni
+nell'header.
 
 ## Funzionalità
 
-- Catalogo delle stazioni letto da `radio.m3u` (nome, URL dello stream, logo,
-  genere).
+- Catalogo delle stazioni letto da una playlist M3U remota (nome, URL dello
+  stream, logo, genere).
 - Filtro per genere e griglia delle stazioni ottimizzata per il telecomando TV.
 - Riproduzione streaming con ExoPlayer (AAC, MP3, FLAC, HTTP/HTTPS).
 - Controlli play/pausa, stazione successiva e precedente, con coda circolare.
@@ -36,6 +37,8 @@ http://radio.linn.co.uk:8000/autodj
 Se `group-title` manca, viene usato il titolo della sezione `## Nome:` che
 precede la stazione. Le stazioni che condividono lo stesso URL restano voci
 separate.
+
+Al primo avvio il campo URL è vuoto e l'utente inserisce il proprio indirizzo.
 
 ## Build
 

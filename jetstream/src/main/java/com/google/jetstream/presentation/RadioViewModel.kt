@@ -12,6 +12,7 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
+import com.google.jetstream.data.PlaylistPreferences
 import com.google.jetstream.data.RadioRepository
 import com.google.jetstream.data.RadioStation
 import com.google.jetstream.playback.RadioPlaybackService
@@ -22,11 +23,14 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 data class RadioUiState(
-    val isLoading: Boolean = true,
+    val isLoading: Boolean = false,
     val stations: List<RadioStation> = emptyList(),
     val groups: List<String> = emptyList(),
     val selectedGroup: String? = null,
     val hasPlaylistError: Boolean = false,
+    val playlistUrl: String = """,
+    val needsPlaylistUrl: Boolean = false,
+    val isEditingPlaylistUrl: Boolean = false,
 )
 
 data class PlaybackUiState(
@@ -39,9 +43,17 @@ data class PlaybackUiState(
 
 class RadioViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val repository = RadioRepository(application.applicationContext)
+    private val repository = RadioRepository()
+    private val playlistPreferences = PlaylistPreferences(application.applicationContext)
+    private val savedPlaylistUrl = playlistPreferences.getPlaylistUrl()
 
-    private val _uiState = MutableStateFlow(RadioUiState())
+    private val _uiState = MutableStateFlow(
+        RadioUiState(
+            playlistUrl = savedPlaylistUrl ?: "",
+            needsPlaylistUrl = savedPlaylistUrl.isNullOrBlank(),
+            isEditingPlaylistUrl = savedPlaylistUrl.isNullOrBlank(),
+        ),
+    )
     val uiState: StateFlow<RadioUiState> = _uiState.asStateFlow()
 
     private val _playbackState = MutableStateFlow(PlaybackUiState())
@@ -69,7 +81,9 @@ class RadioViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     init {
-        loadStations()
+        if (!_uiState.value.needsPlaylistUrl) {
+            loadStations()
+        }
         controllerFuture.addListener(
             {
                 val controller = runCatching { controllerFuture.get() }.getOrNull()
@@ -90,10 +104,29 @@ class RadioViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun loadStations() {
+        val url = _uiState.value.playlistUrl.trim()
+        if (url.isBlank()) {
+            _uiState.update {
+                it.copy(
+                    needsPlaylistUrl = true,
+                    isEditingPlaylistUrl = true,
+                    isLoading = false,
+                    hasPlaylistError = false,
+                )
+            }
+            return
+        }
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true, hasPlaylistError = false) }
+            _uiState.update {
+                it.copy(
+                    isLoading = true,
+                    hasPlaylistError = false,
+                    isEditingPlaylistUrl = false,
+                    needsPlaylistUrl = false,
+                )
+            }
             try {
-                val stations = repository.loadStations(forceRefresh = true)
+                val stations = repository.loadStations(playlistUrl = url, forceRefresh = true)
                 val groups = stations.map { it.group }.distinct()
                 _uiState.update { state ->
                     state.copy(
@@ -102,11 +135,46 @@ class RadioViewModel(application: Application) : AndroidViewModel(application) {
                         groups = groups,
                         selectedGroup = state.selectedGroup?.takeIf { it in groups },
                         hasPlaylistError = false,
+                        needsPlaylistUrl = false,
                     )
                 }
             } catch (_: Exception) {
-                _uiState.update { it.copy(isLoading = false, hasPlaylistError = true) }
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        hasPlaylistError = true,
+                        isEditingPlaylistUrl = true,
+                    )
+                }
             }
+        }
+    }
+
+    fun onPlaylistUrlChanged(url: String) {
+        _uiState.update { it.copy(playlistUrl = url, hasPlaylistError = false) }
+    }
+
+    fun savePlaylistUrl(url: String) {
+        val trimmed = url.trim()
+        if (trimmed.isBlank()) return
+        playlistPreferences.setPlaylistUrl(trimmed)
+        _uiState.update { it.copy(playlistUrl = trimmed) }
+        loadStations()
+    }
+
+    fun editPlaylistUrl() {
+        _uiState.update { it.copy(isEditingPlaylistUrl = true, needsPlaylistUrl = true) }
+    }
+
+    fun dismissPlaylistUrlEditor() {
+        if (_uiState.value.stations.isEmpty()) return
+        _uiState.update {
+            it.copy(
+                needsPlaylistUrl = false,
+                isEditingPlaylistUrl = false,
+                hasPlaylistError = false,
+                playlistUrl = playlistPreferences.getPlaylistUrl() ?: "",
+            )
         }
     }
 

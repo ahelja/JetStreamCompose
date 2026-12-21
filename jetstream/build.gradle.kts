@@ -23,15 +23,6 @@ kotlin {
     jvmToolchain(17)
 }
 
-// radio.m3u is the single source of truth for the stations. It is copied into
-// the APK assets at build time so the app always ships the playlist in the
-// repository root.
-val radioAssetsDir = layout.buildDirectory.dir("generated/radioAssets")
-val copyRadioPlaylist = tasks.register<Copy>("copyRadioPlaylist") {
-    from(rootProject.layout.projectDirectory.file("radio.m3u"))
-    into(radioAssetsDir)
-}
-
 android {
     namespace = "com.google.jetstream"
     compileSdk = 35
@@ -48,8 +39,6 @@ android {
             useSupportLibrary = true
         }
     }
-
-    sourceSets["main"].assets.srcDir(radioAssetsDir)
 
     buildTypes {
         getByName("release") {
@@ -74,10 +63,6 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
-}
-
-tasks.named("preBuild") {
-    dependsOn(copyRadioPlaylist)
 }
 
 tasks.withType<Test>().configureEach {

@@ -26,10 +26,13 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Radio
-import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -49,6 +52,8 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -95,8 +100,11 @@ fun RadioApp(viewModel: RadioViewModel = viewModel()) {
             onTogglePlayPause = viewModel::togglePlayPause,
             onNext = viewModel::nextStation,
             onPrevious = viewModel::previousStation,
-            onRetryPlaylist = viewModel::loadStations,
             onRetryPlayback = viewModel::retryPlayback,
+            onEditPlaylistUrl = viewModel::editPlaylistUrl,
+            onPlaylistUrlChanged = viewModel::onPlaylistUrlChanged,
+            onSavePlaylistUrl = viewModel::savePlaylistUrl,
+            onDismissPlaylistUrlEditor = viewModel::dismissPlaylistUrlEditor,
         )
     }
 
@@ -122,11 +130,18 @@ fun RadioApp(viewModel: RadioViewModel = viewModel()) {
         RadioBackground()
 
         when {
+            uiState.needsPlaylistUrl || uiState.isEditingPlaylistUrl -> PlaylistUrlScreen(
+                uiState = uiState,
+                actions = actions,
+            )
+
             uiState.isLoading && uiState.stations.isEmpty() -> LoadingScreen()
 
-            uiState.hasPlaylistError && uiState.stations.isEmpty() -> PlaylistErrorScreen(
-                onRetry = actions.onRetryPlaylist,
+            uiState.hasPlaylistError && uiState.stations.isEmpty() -> PlaylistUrlScreen(
+                uiState = uiState,
+                actions = actions,
             )
+
 
             else -> BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
                 if (maxWidth >= 900.dp) {
@@ -176,6 +191,7 @@ private fun WideContent(
                 stationCount = uiState.stations.size,
                 groupCount = uiState.groups.size,
                 compact = false,
+                onEditPlaylistUrl = actions.onEditPlaylistUrl,
             )
             Spacer(modifier = Modifier.height(18.dp))
             CategoryFilterRow(
@@ -228,6 +244,7 @@ private fun CompactContent(
                 stationCount = uiState.stations.size,
                 groupCount = uiState.groups.size,
                 compact = true,
+                onEditPlaylistUrl = actions.onEditPlaylistUrl,
             )
             Spacer(modifier = Modifier.height(12.dp))
             CategoryFilterRow(
@@ -269,6 +286,7 @@ private fun RadioHeader(
     stationCount: Int,
     groupCount: Int,
     compact: Boolean,
+    onEditPlaylistUrl: () -> Unit,
 ) {
     val primary = MaterialTheme.colorScheme.primary
     val tertiary = MaterialTheme.colorScheme.tertiary
@@ -345,6 +363,17 @@ private fun RadioHeader(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            Spacer(modifier = Modifier.width(16.dp))
+        }
+
+        Button(onClick = onEditPlaylistUrl) {
+            Icon(
+                imageVector = Icons.Rounded.Settings,
+                contentDescription = null,
+                modifier = Modifier.size(18.dp),
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(text = stringResource(R.string.playlist_url_edit_short))
         }
     }
 }
@@ -556,8 +585,15 @@ private fun LoadingScreen() {
     }
 }
 
+@OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
-private fun PlaylistErrorScreen(onRetry: () -> Unit) {
+private fun PlaylistUrlScreen(
+    uiState: RadioUiState,
+    actions: RadioActions,
+) {
+    val focusRequester = remember { FocusRequester() }
+    val hasStations = uiState.stations.isNotEmpty()
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -569,41 +605,115 @@ private fun PlaylistErrorScreen(onRetry: () -> Unit) {
             modifier = Modifier
                 .size(76.dp)
                 .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.3f)),
+                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = Icons.Rounded.Radio,
+                imageVector = Icons.Rounded.Settings,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.error,
+                tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(38.dp),
             )
         }
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(18.dp))
         Text(
-            text = stringResource(R.string.playlist_error_title),
+            text = stringResource(R.string.playlist_url_title),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.SemiBold,
             textAlign = TextAlign.Center,
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = stringResource(R.string.playlist_error_message),
+            text = stringResource(R.string.playlist_url_description),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
-            modifier = Modifier.widthIn(max = 420.dp),
+            modifier = Modifier.widthIn(max = 560.dp),
         )
         Spacer(modifier = Modifier.height(20.dp))
-        Button(onClick = onRetry) {
-            Icon(
-                imageVector = Icons.Rounded.Refresh,
-                contentDescription = null,
-                modifier = Modifier.size(18.dp),
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .widthIn(max = 640.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
+                .border(
+                    1.dp,
+                    if (uiState.hasPlaylistError) {
+                        MaterialTheme.colorScheme.error
+                    } else {
+                        Color.White.copy(alpha = 0.12f)
+                    },
+                    RoundedCornerShape(16.dp),
+                )
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+        ) {
+            BasicTextField(
+                value = uiState.playlistUrl,
+                onValueChange = actions.onPlaylistUrlChanged,
+                singleLine = true,
+                textStyle = MaterialTheme.typography.bodyMedium.copy(
+                    color = MaterialTheme.colorScheme.onSurface,
+                ),
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Uri,
+                    imeAction = ImeAction.Done,
+                ),
+                decorationBox = { innerTextField ->
+                    if (uiState.playlistUrl.isEmpty()) {
+                        Text(
+                            text = stringResource(R.string.playlist_url_hint),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                        )
+                    }
+                    innerTextField()
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .focusRequester(focusRequester),
             )
-            Spacer(modifier = Modifier.width(8.dp))
-            Text(text = stringResource(R.string.retry))
         }
+        if (uiState.hasPlaylistError) {
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = stringResource(R.string.playlist_url_error),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.widthIn(max = 640.dp),
+            )
+        }
+        Spacer(modifier = Modifier.height(18.dp))
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Button(
+                onClick = { actions.onSavePlaylistUrl(uiState.playlistUrl) },
+                enabled = uiState.playlistUrl.isNotBlank() && !uiState.isLoading,
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Check,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = stringResource(
+                        if (uiState.isLoading) R.string.loading_stations else R.string.playlist_url_load,
+                    ),
+                )
+            }
+            if (hasStations) {
+                Button(onClick = actions.onDismissPlaylistUrlEditor) {
+                    Text(text = stringResource(R.string.cancel))
+                }
+            }
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        runCatching { focusRequester.requestFocus() }
     }
 }
 
@@ -613,6 +723,9 @@ private data class RadioActions(
     val onTogglePlayPause: () -> Unit,
     val onNext: () -> Unit,
     val onPrevious: () -> Unit,
-    val onRetryPlaylist: () -> Unit,
     val onRetryPlayback: () -> Unit,
+    val onEditPlaylistUrl: () -> Unit,
+    val onPlaylistUrlChanged: (String) -> Unit,
+    val onSavePlaylistUrl: (String) -> Unit,
+    val onDismissPlaylistUrlEditor: () -> Unit,
 )
