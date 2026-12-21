@@ -193,6 +193,10 @@ class RadioViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun selectAndPlayStation(station: RadioStation) {
+        playStation(station)
+    }
+
     fun togglePlayPause() {
         val controller = mediaController ?: return
         if (controller.mediaItemCount == 0) return

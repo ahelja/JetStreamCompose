@@ -56,4 +56,6 @@ https://www.apache.org/licenses/LICENSE-2.0
     <string name="cancel">Annulla</string>
     <string name="station_artwork">Copertina di %1$s</string>
     <string name="stream_host">Stream: %1$s</string>
+    <string name="press_center_to_play">Premi centro per riprodurre</string>
+    <string name="browse_hint">Sinistra/destra per sfogliare</string>
 </resources>
