@@ -30,11 +30,11 @@ https://www.apache.org/licenses/LICENSE-2.0
     </plurals>
     <string name="now_playing_overline">ORA IN ONDA</string>
     <string name="choose_station_title">Scegli una stazione</string>
-    <string name="choose_station_description">Seleziona una stazione dall\'elenco per iniziare ad ascoltare. La playlist è caricata da un URL remoto.</string>
+    <string name="choose_station_description">Seleziona una stazione dall\u0027elenco per iniziare ad ascoltare. La playlist è caricata da un URL remoto.</string>
     <string name="loading_stations">Caricamento stazioni…</string>
     <string name="loading_stations_hint">Download della playlist M3U</string>
     <string name="playlist_error_title">Playlist non disponibile</string>
-    <string name="playlist_error_message" tools:ignore="Typos">Non è stato possibile scaricare la playlist M3U. Controlla la connessione o l\'URL e riprova.</string>
+    <string name="playlist_error_message" tools:ignore="Typos">Non è stato possibile scaricare la playlist M3U. Controlla la connessione o l\u0027URL e riprova.</string>
     <string name="playback_error">Impossibile riprodurre questa stazione.</string>
     <string name="playback_error_hint">Controlla la connessione e riprova.</string>
     <string name="buffering">Connessione allo stream…</string>
@@ -47,10 +47,10 @@ https://www.apache.org/licenses/LICENSE-2.0
     <string name="previous_station">Stazione precedente</string>
     <string name="retry">Riprova</string>
     <string name="playlist_url_title">Scegli la tua playlist</string>
-    <string name="playlist_url_description">Inserisci l'URL del tuo file M3U. Verrà salvato e usato alle prossime aperture.</string>
+    <string name="playlist_url_description">Inserisci l\u0027URL del tuo file M3U. Verrà salvato e usato alle prossime aperture.</string>
     <string name="playlist_url_hint">https://esempio.it/playlist.m3u</string>
     <string name="playlist_url_load">Carica playlist</string>
-    <string name="playlist_url_error">Impossibile caricare la playlist da questo URL. Controlla l'indirizzo e riprova.</string>
+    <string name="playlist_url_error">Impossibile caricare la playlist da questo URL. Controlla l\u0027indirizzo e riprova.</string>
     <string name="playlist_url_edit">Modifica URL della playlist</string>
     <string name="playlist_url_edit_short">URL playlist</string>
     <string name="cancel">Annulla</string>

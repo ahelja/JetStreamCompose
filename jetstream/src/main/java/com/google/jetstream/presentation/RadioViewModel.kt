@@ -28,7 +28,7 @@ data class RadioUiState(
     val groups: List<String> = emptyList(),
     val selectedGroup: String? = null,
     val hasPlaylistError: Boolean = false,
-    val playlistUrl: String = """,
+    val playlistUrl: String = "",
     val needsPlaylistUrl: Boolean = false,
     val isEditingPlaylistUrl: Boolean = false,
 )
