@@ -40,39 +40,48 @@ separate.
 
 Al primo avvio il campo URL è vuoto e l'utente inserisce il proprio indirizzo.
 
-## Build
+## Comandi
 
-Requisiti: JDK 17 e Android SDK 35.
-
-```bash
-./gradlew :jetstream:assembleDebug
-```
-
-L'APK viene generato in
-`jetstream/build/outputs/apk/debug/jetstream-debug.apk`.
-
-Per la build pensata per Xiaomi MiTV-AFKR0 / GitHub Codespaces:
+Installa dipendenze e ambiente (JDK 17 + Android SDK):
 
 ```bash
-make codespace   # setup + build + verifica ABI
+make setup
 ```
 
-## GitHub Releases
+Le librerie del progetto vengono scaricate automaticamente da Gradle.
 
-L'APK release può essere pubblicato su GitHub Releases in due modi:
-
-- push di un tag `v*` (es. `git tag v1.0.0 && git push origin v1.0.0`): il workflow
-  `.github/workflows/release-apk.yml` builda l'APK e lo allega alla release;
-- `workflow_dispatch` dal tab Actions, specificando il tag (utile anche per
-  aggiornare una release esistente);
-- in locale, con GitHub CLI autenticato:
+Build debug:
 
 ```bash
-make release-github TAG=v1.0.0
+make build
 ```
 
-L'asset pubblicato è `JetStreamRadio-armeabi-v7a-release.apk`, firmato con la
-debug keystore del progetto e installabile via sideload sulla TV.
+L'APK è in:
+
+```text
+dist/JetStreamRadio-armeabi-v7a-debug.apk
+```
+
+Build + pubblicazione su GitHub Releases:
+
+```bash
+make release-github TAG=v0.2.0
+```
+
+Oppure pubblica con il tag, senza build locale:
+
+```bash
+git tag v0.2.0
+git push origin v0.2.0
+```
+
+Il workflow GitHub builda l'APK e lo allega alla Release.
+
+L'APK release pubblicata è:
+
+```text
+JetStreamRadio-armeabi-v7a-release.apk
+```
 
 ## Test
 
