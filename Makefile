@@ -14,6 +14,8 @@
 #      make setup        # solo setup (JDK 17 + Android SDK)
 #      make build        # build debug
 #      make release      # build release (firmata con la debug key del progetto)
+#      make release-github TAG=v1.0.0
+#                         # build release + upload su GitHub Releases
 #      make verify       # controlla le ABI native dell'APK
 #      make clean        # rimuove output e cache di progetto
 #      make help         # elenco comandi
@@ -31,6 +33,7 @@ SHELL := /bin/bash
 APP_MODULE   := jetstream
 APP_NAME     := JetStreamRadio
 DIST_DIR     := dist
+RELEASE_TAG  ?= v1.0.0
 DEVICE_MODEL := MiTV-AFKR0 (jaws)
 DEVICE_ABI   := armeabi-v7a
 DEVICE_API   := 30
@@ -113,6 +116,8 @@ help:
 	@echo "    make setup      Installa JDK 17 (se serve) + Android SDK 35 e accetta le licenze"
 	@echo "    make build      Build APK debug + verifica ABI + copia in dist/"
 	@echo "    make release    Build APK release (firmata con debug key) + verifica ABI"
+	@echo "    make release-github TAG=v1.0.0"
+	@echo "                    Build release + upload su GitHub Releases"
 	@echo "    make codespace  setup + build (un solo comando, pensato per GitHub Codespaces)"
 	@echo "    make verify     Controlla le ABI native dell'ultimo APK in dist/"
 	@echo "    make apk-info   Mostra package, minSdk, targetSdk e native-code dell'APK"
@@ -221,7 +226,7 @@ $(SDKMANAGER):
 # -----------------------------------------------------------------------------
 # Build
 # -----------------------------------------------------------------------------
-.PHONY: build debug release codespace
+.PHONY: build debug release release-github codespace
 build: debug
 
 debug: check-java sdk-check local-properties
@@ -246,6 +251,11 @@ release: check-java sdk-check local-properties
 	@echo "==> APK pronta: $(DIST_DIR)/$(APP_NAME)-$(DEVICE_ABI)-release.apk"
 	@echo "    (release firmata con la debug keystore del progetto: installabile via sideload)"
 	@echo "    Download dal Codespace: tasto destro sul file > Download..."
+
+.PHONY: release-github
+release-github: release
+	@echo "==> Pubblicazione su GitHub Releases (tag: $(RELEASE_TAG))..."
+	@bash scripts/publish-github-release.sh "$(RELEASE_TAG)" "$(DIST_DIR)/$(APP_NAME)-$(DEVICE_ABI)-release.apk"
 
 codespace:
 	@$(MAKE) --no-print-directory setup

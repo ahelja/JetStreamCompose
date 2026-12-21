@@ -57,6 +57,23 @@ Per la build pensata per Xiaomi MiTV-AFKR0 / GitHub Codespaces:
 make codespace   # setup + build + verifica ABI
 ```
 
+## GitHub Releases
+
+L'APK release può essere pubblicato su GitHub Releases in due modi:
+
+- push di un tag `v*` (es. `git tag v1.0.0 && git push origin v1.0.0`): il workflow
+  `.github/workflows/release-apk.yml` builda l'APK e lo allega alla release;
+- `workflow_dispatch` dal tab Actions, specificando il tag (utile anche per
+  aggiornare una release esistente);
+- in locale, con GitHub CLI autenticato:
+
+```bash
+make release-github TAG=v1.0.0
+```
+
+L'asset pubblicato è `JetStreamRadio-armeabi-v7a-release.apk`, firmato con la
+debug keystore del progetto e installabile via sideload sulla TV.
+
 ## Test
 
 Il parser della playlist ha unit test JVM:
@@ -68,7 +85,7 @@ Il parser della playlist ha unit test JVM:
 ## Struttura
 
 ```
-radio.m3u                          playlist / database delle stazioni
+radio.m3u                          playlist di esempio / formato M3U
 jetstream/src/main/java/.../data   parser, modello e repository della playlist
 jetstream/src/main/java/.../playback   MediaSessionService + ExoPlayer
 jetstream/src/main/java/.../presentation   UI Compose TV, ViewModel e componenti
