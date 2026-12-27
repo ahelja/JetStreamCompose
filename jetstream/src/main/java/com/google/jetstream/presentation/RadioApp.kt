@@ -84,6 +84,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.zIndex
 import kotlinx.coroutines.launch
 import kotlin.math.abs
+import kotlin.math.sign
 
 @Composable
 fun RadioApp(viewModel: RadioViewModel = viewModel()) {
@@ -270,14 +271,17 @@ private fun CoverflowScreen(
                 }
         ) {
             val isWide = maxWidth >= 900.dp
-            val cardWidth = when {
-                maxWidth >= 1200.dp -> 260.dp
-                maxWidth >= 900.dp -> 220.dp
-                maxWidth >= 600.dp -> 190.dp
-                else -> 160.dp
+            val cardSize = when {
+                maxWidth >= 1200.dp -> 320.dp
+                maxWidth >= 900.dp -> 260.dp
+                maxWidth >= 600.dp -> 220.dp
+                else -> 180.dp
             }
-            val cardHeight = cardWidth * 1.18f
-            val sidePadding = ((maxWidth - cardWidth) / 2).coerceAtLeast(24.dp)
+            // Passo tra le miniature: le laterali si sovrappongono come nel Cover Flow di Apple.
+            val cardPitch = cardSize * 0.2f
+            // Distanza extra tra la miniatura centrale e le prime laterali.
+            val centerGap = cardSize * 0.55f
+            val sidePadding = ((maxWidth - cardSize) / 2).coerceAtLeast(24.dp)
 
             if (stations.isEmpty()) {
                 Box(
@@ -302,40 +306,20 @@ private fun CoverflowScreen(
                         state = listState,
                         flingBehavior = flingBehavior,
                         contentPadding = PaddingValues(horizontal = sidePadding),
-                        horizontalArrangement = Arrangement.spacedBy(0.dp),
+                        horizontalArrangement = Arrangement.spacedBy(cardPitch - cardSize),
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         lazyItemsIndexed(stations, key = { _, s -> s.id }) { index, station ->
                             val distance = (index - centeredIndex).toFloat()
-                            val absDistance = abs(distance).coerceAtMost(3f)
-                            val scale by animateFloatAsState(
-                                targetValue = when {
-                                    absDistance < 0.5f -> 1f
-                                    absDistance < 1.5f -> 0.82f
-                                    absDistance < 2.5f -> 0.68f
-                                    else -> 0.58f
-                                },
-                                animationSpec = spring(stiffness = 300f, dampingRatio = 0.82f),
-                                label = "scale-$index",
-                            )
-                            val alpha by animateFloatAsState(
-                                targetValue = when {
-                                    absDistance < 0.5f -> 1f
-                                    absDistance < 1.5f -> 0.72f
-                                    absDistance < 2.5f -> 0.45f
-                                    else -> 0.30f
-                                },
-                                animationSpec = spring(stiffness = 300f, dampingRatio = 0.82f),
-                                label = "alpha-$index",
-                            )
+                            val direction = sign(distance)
                             val rotation by animateFloatAsState(
-                                targetValue = (distance.coerceIn(-2f, 2f) * -28f),
+                                targetValue = direction * -68f,
                                 animationSpec = spring(stiffness = 260f, dampingRatio = 0.85f),
                                 label = "rot-$index",
                             )
-                            val translationX by animateFloatAsState(
-                                targetValue = distance.coerceIn(-3f, 3f) * -18f,
+                            val translationDp by animateFloatAsState(
+                                targetValue = direction * (centerGap - cardPitch).value,
                                 animationSpec = spring(stiffness = 260f, dampingRatio = 0.85f),
                                 label = "tx-$index",
                             )
@@ -345,16 +329,12 @@ private fun CoverflowScreen(
 
                             Box(
                                 modifier = Modifier
-                                    .zIndex((10f - absDistance))
-                                    .width(cardWidth)
-                                    .height(cardHeight)
+                                    .zIndex(-abs(distance))
+                                    .size(cardSize)
                                     .graphicsLayer {
-                                        scaleX = scale
-                                        scaleY = scale
-                                        this.alpha = alpha
                                         rotationY = rotation
-                                        this.translationX = translationX
-                                        cameraDistance = 12f * density
+                                        translationX = translationDp * density
+                                        cameraDistance = 16f * density
                                     }
                                     .clickable {
                                         if (isCenter) {
@@ -399,7 +379,7 @@ private fun CoverflowCard(
     isPlaying: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val shape = RoundedCornerShape(22.dp)
+    val shape = RoundedCornerShape(4.dp)
     val borderColor = when {
         isCurrent -> MaterialTheme.colorScheme.primary
         isCenter -> Color.White.copy(alpha = 0.85f)
@@ -470,14 +450,15 @@ private fun CoverflowCard(
             }
         }
 
-        // Play overlay on center card
+        // Play indicator on center card
         if (isCenter) {
             Box(
                 modifier = Modifier
-                    .align(Alignment.Center)
-                    .size(72.dp)
+                    .align(Alignment.BottomEnd)
+                    .padding(8.dp)
+                    .size(28.dp)
                     .clip(CircleShape)
-                    .background(Color.Black.copy(alpha = 0.45f))
+                    .background(Color.Black.copy(alpha = 0.55f))
                     .border(1.dp, Color.White.copy(alpha = 0.35f), CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
@@ -485,15 +466,15 @@ private fun CoverflowCard(
                     EqualizerBars(
                         color = MaterialTheme.colorScheme.primary,
                         active = true,
-                        barWidth = 5.dp,
-                        maxHeight = 30.dp,
+                        barWidth = 2.dp,
+                        maxHeight = 12.dp,
                     )
                 } else {
                     Icon(
-                        imageVector = if (isCurrent && !isPlaying) Icons.Rounded.PlayArrow else Icons.Rounded.PlayArrow,
+                        imageVector = Icons.Rounded.PlayArrow,
                         contentDescription = null,
                         tint = Color.White,
-                        modifier = Modifier.size(34.dp),
+                        modifier = Modifier.size(16.dp),
                     )
                 }
             }
