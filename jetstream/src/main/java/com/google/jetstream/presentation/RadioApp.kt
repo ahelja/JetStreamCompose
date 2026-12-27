@@ -1,7 +1,6 @@
 package com.google.jetstream.presentation
 
 import android.content.res.Configuration
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -20,20 +19,15 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Radio
 import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.SkipNext
-import androidx.compose.material.icons.rounded.SkipPrevious
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -50,7 +44,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -58,18 +51,12 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.tv.material3.Border
 import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
-import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
-import androidx.tv.material3.IconButton
 import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.google.jetstream.R
 import com.google.jetstream.data.RadioStation
@@ -248,75 +235,53 @@ private fun CoverflowScreen(
         }
     }
 
-    BoxWithConstraints(
-        modifier = Modifier
-            .fillMaxSize()
-            .focusRequester(coverflowFocusRequester)
-            .focusable()
-            .onKeyEvent { event ->
-                if (event.type != KeyEventType.KeyDown) return@onKeyEvent false
-                when (event.key) {
-                    Key.DirectionRight -> {
-                        val next = (centeredIndex + 1).coerceAtMost(stations.lastIndex.coerceAtLeast(0))
-                        scrollTo(next)
-                        stations.getOrNull(next)?.let { actions.onStationSelected(it) }
-                        true
-                    }
-                    Key.DirectionLeft -> {
-                        val prev = (centeredIndex - 1).coerceAtLeast(0)
-                        scrollTo(prev)
-                        stations.getOrNull(prev)?.let { actions.onStationSelected(it) }
-                        true
-                    }
-                    Key.DirectionCenter, Key.Enter, Key.Spacebar, Key.NumPadEnter -> {
-                        handleSelectOrPlay()
-                        true
-                    }
-                    else -> false
-                }
-            }
-    ) {
-        val isWide = maxWidth >= 900.dp
-        val horizontalPadding = if (isWide) 48.dp else 20.dp
-        val cardWidth = when {
-            maxWidth >= 1200.dp -> 260.dp
-            maxWidth >= 900.dp -> 220.dp
-            maxWidth >= 600.dp -> 190.dp
-            else -> 160.dp
-        }
-        val cardHeight = cardWidth * 1.18f
-        val sidePadding = ((maxWidth - cardWidth) / 2).coerceAtLeast(24.dp)
+    val urlButtonFocusRequester = remember { FocusRequester() }
 
-        Column(
+    Box(modifier = Modifier.fillMaxSize()) {
+        BoxWithConstraints(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(top = if (isWide) 22.dp else 14.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
+                .focusRequester(coverflowFocusRequester)
+                .focusable()
+                .onKeyEvent { event ->
+                    if (event.type != KeyEventType.KeyDown) return@onKeyEvent false
+                    when (event.key) {
+                        Key.DirectionRight -> {
+                            val next = (centeredIndex + 1).coerceAtMost(stations.lastIndex.coerceAtLeast(0))
+                            scrollTo(next)
+                            stations.getOrNull(next)?.let { actions.onStationSelected(it) }
+                            true
+                        }
+                        Key.DirectionLeft -> {
+                            val prev = (centeredIndex - 1).coerceAtLeast(0)
+                            scrollTo(prev)
+                            stations.getOrNull(prev)?.let { actions.onStationSelected(it) }
+                            true
+                        }
+                        Key.DirectionUp -> {
+                            runCatching { urlButtonFocusRequester.requestFocus() }.isSuccess
+                        }
+                        Key.DirectionCenter, Key.Enter, Key.Spacebar, Key.NumPadEnter -> {
+                            handleSelectOrPlay()
+                            true
+                        }
+                        else -> false
+                    }
+                }
         ) {
-            RadioHeader(
-                stationCount = uiState.stations.size,
-                groupCount = uiState.groups.size,
-                compact = !isWide,
-                onEditPlaylistUrl = actions.onEditPlaylistUrl,
-                modifier = Modifier.padding(horizontal = horizontalPadding),
-            )
-            Spacer(modifier = Modifier.height(if (isWide) 14.dp else 8.dp))
-            CategoryFilterRow(
-                groups = uiState.groups,
-                selectedGroup = uiState.selectedGroup,
-                onSelectGroup = { group ->
-                    actions.onSelectGroup(group)
-                },
-                modifier = Modifier.padding(horizontal = horizontalPadding),
-            )
-
-            Spacer(modifier = Modifier.height(if (isWide) 10.dp else 4.dp))
+            val isWide = maxWidth >= 900.dp
+            val cardWidth = when {
+                maxWidth >= 1200.dp -> 260.dp
+                maxWidth >= 900.dp -> 220.dp
+                maxWidth >= 600.dp -> 190.dp
+                else -> 160.dp
+            }
+            val cardHeight = cardWidth * 1.18f
+            val sidePadding = ((maxWidth - cardWidth) / 2).coerceAtLeast(24.dp)
 
             if (stations.isEmpty()) {
                 Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f),
+                    modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
@@ -329,8 +294,8 @@ private fun CoverflowScreen(
                 // Coverflow carousel
                 Box(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f),
+                        .fillMaxSize()
+                        .padding(top = if (isWide) 64.dp else 56.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     LazyRow(
@@ -411,83 +376,17 @@ private fun CoverflowScreen(
                         }
                     }
                 }
-
-                // Station info + controls under coverflow
-                val focusedStation = stations.getOrNull(centeredIndex)
-                if (focusedStation != null) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = horizontalPadding)
-                            .padding(bottom = if (isWide) 20.dp else 14.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Text(
-                            text = focusedStation.name,
-                            style = if (isWide) {
-                                MaterialTheme.typography.headlineMedium
-                            } else {
-                                MaterialTheme.typography.headlineSmall
-                            },
-                            fontWeight = FontWeight.Bold,
-                            textAlign = TextAlign.Center,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = focusedStation.group.uppercase(),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.primary,
-                            letterSpacing = 1.5.sp,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                        Spacer(modifier = Modifier.height(10.dp))
-
-                        val statusStation = currentStation
-                        val showStatusForFocused = statusStation?.id == focusedStation.id
-                        if (showStatusForFocused && statusStation != null) {
-                            PlaybackStatusLine(playback = playback)
-                            if (playback.hasPlaybackError) {
-                                Spacer(modifier = Modifier.height(8.dp))
-                                PlaybackErrorInline(onRetry = actions.onRetryPlayback)
-                            }
-                        } else {
-                            Text(
-                                text = stringResource(R.string.press_center_to_play),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.height(14.dp))
-
-                        CoverflowControls(
-                            isPlaying = playback.isPlaying && playback.currentStationId == focusedStation.id,
-                            onPrevious = {
-                                val prev = (centeredIndex - 1).coerceAtLeast(0)
-                                scrollTo(prev)
-                                stations.getOrNull(prev)?.let { actions.onStationSelected(it) }
-                            },
-                            onPlayPause = { handleSelectOrPlay() },
-                            onNext = {
-                                val next = (centeredIndex + 1).coerceAtMost(stations.lastIndex)
-                                scrollTo(next)
-                                stations.getOrNull(next)?.let { actions.onStationSelected(it) }
-                            },
-                        )
-
-                        Spacer(modifier = Modifier.height(8.dp))
-                        Text(
-                            text = "${centeredIndex + 1} / ${stations.size}",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                        )
-                    }
-                }
             }
         }
+
+        PlaylistUrlButton(
+            onClick = actions.onEditPlaylistUrl,
+            onMoveDown = { runCatching { coverflowFocusRequester.requestFocus() }.isSuccess },
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(top = 20.dp, end = 24.dp)
+                .focusRequester(urlButtonFocusRequester),
+        )
     }
 }
 
@@ -618,296 +517,32 @@ private fun CoverflowCard(
     }
 }
 
-@Composable
-private fun PlaybackStatusLine(playback: PlaybackUiState) {
-    val label = stringResource(
-        when {
-            playback.hasPlaybackError -> R.string.playback_error
-            playback.isBuffering -> R.string.buffering
-            playback.isPlaying -> R.string.playing
-            else -> R.string.paused
-        },
-    )
-    val color = when {
-        playback.hasPlaybackError -> MaterialTheme.colorScheme.error
-        playback.isBuffering || playback.isPlaying -> MaterialTheme.colorScheme.primary
-        else -> MaterialTheme.colorScheme.onSurfaceVariant
-    }
-
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        if (playback.isBuffering) {
-            BufferingDots(color = color)
-        } else {
-            Box(
-                modifier = Modifier
-                    .size(8.dp)
-                    .clip(CircleShape)
-                    .background(color),
-            )
-        }
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyMedium,
-            color = color,
-        )
-    }
-}
-
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
-private fun PlaybackErrorInline(onRetry: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .clip(RoundedCornerShape(14.dp))
-            .background(MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.35f))
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = stringResource(R.string.playback_error_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onErrorContainer,
-        )
-        Spacer(modifier = Modifier.width(10.dp))
-        Button(onClick = onRetry) {
-            Text(
-                text = stringResource(R.string.retry),
-                style = MaterialTheme.typography.labelSmall,
-            )
-        }
-    }
-}
-
-@OptIn(ExperimentalTvMaterial3Api::class)
-@Composable
-private fun CoverflowControls(
-    isPlaying: Boolean,
-    onPrevious: () -> Unit,
-    onPlayPause: () -> Unit,
-    onNext: () -> Unit,
-) {
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        IconButton(onClick = onPrevious, modifier = Modifier.size(52.dp)) {
-            Icon(
-                imageVector = Icons.Rounded.SkipPrevious,
-                contentDescription = stringResource(R.string.previous_station),
-                modifier = Modifier.size(30.dp),
-            )
-        }
-
-        Button(
-            onClick = onPlayPause,
-            modifier = Modifier.size(72.dp),
-            shape = ButtonDefaults.shape(shape = CircleShape),
-            colors = ButtonDefaults.colors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
-                focusedContainerColor = MaterialTheme.colorScheme.primary,
-                focusedContentColor = MaterialTheme.colorScheme.onPrimary,
-            ),
-            contentPadding = PaddingValues(0.dp),
-        ) {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Icon(
-                    imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                    contentDescription = stringResource(
-                        if (isPlaying) R.string.pause else R.string.play,
-                    ),
-                    modifier = Modifier.size(34.dp),
-                )
-            }
-        }
-
-        IconButton(onClick = onNext, modifier = Modifier.size(52.dp)) {
-            Icon(
-                imageVector = Icons.Rounded.SkipNext,
-                contentDescription = stringResource(R.string.next_station),
-                modifier = Modifier.size(30.dp),
-            )
-        }
-    }
-}
-
-
-@Composable
-private fun RadioHeader(
-    stationCount: Int,
-    groupCount: Int,
-    compact: Boolean,
-    onEditPlaylistUrl: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val primary = MaterialTheme.colorScheme.primary
-    val tertiary = MaterialTheme.colorScheme.tertiary
-
-    Row(
-        modifier = modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(
-            modifier = Modifier
-                .size(if (compact) 44.dp else 54.dp)
-                .clip(CircleShape)
-                .background(Brush.linearGradient(listOf(primary, tertiary))),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = Icons.Rounded.GraphicEq,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onPrimary,
-                modifier = Modifier.size(if (compact) 22.dp else 28.dp),
-            )
-        }
-
-        Spacer(modifier = Modifier.width(14.dp))
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = stringResource(R.string.radio_brand),
-                style = if (compact) {
-                    MaterialTheme.typography.titleLarge
-                } else {
-                    MaterialTheme.typography.headlineMedium
-                },
-                fontWeight = FontWeight.Black,
-                letterSpacing = 1.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                text = if (compact) {
-                    "${stringResource(R.string.radio_tagline)} · " +
-                        pluralStringResource(
-                            R.plurals.stations_count,
-                            stationCount,
-                            stationCount,
-                        )
-                } else {
-                    stringResource(R.string.radio_tagline)
-                },
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-
-        if (!compact) {
-            Column(horizontalAlignment = Alignment.End) {
-                Text(
-                    text = pluralStringResource(
-                        R.plurals.stations_count,
-                        stationCount,
-                        stationCount,
-                    ),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Medium,
-                )
-                Text(
-                    text = pluralStringResource(
-                        R.plurals.genres_count,
-                        groupCount,
-                        groupCount,
-                    ),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Spacer(modifier = Modifier.width(16.dp))
-        }
-
-        Button(onClick = onEditPlaylistUrl) {
-            Icon(
-                imageVector = Icons.Rounded.Settings,
-                contentDescription = null,
-                modifier = Modifier.size(18.dp),
-            )
-            Spacer(modifier = Modifier.width(8.dp))
-            Text(text = stringResource(R.string.playlist_url_edit_short))
-        }
-    }
-}
-
-@Composable
-private fun CategoryFilterRow(
-    groups: List<String>,
-    selectedGroup: String?,
-    onSelectGroup: (String?) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    LazyRow(
-        modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        contentPadding = PaddingValues(horizontal = 2.dp, vertical = 6.dp),
-    ) {
-        item(key = "all") {
-            CategoryChip(
-                label = stringResource(R.string.all_stations),
-                selected = selectedGroup == null,
-                onClick = { onSelectGroup(null) },
-            )
-        }
-        items(groups, key = { it }) { group ->
-            CategoryChip(
-                label = group,
-                selected = selectedGroup == group,
-                onClick = { onSelectGroup(group) },
-            )
-        }
-    }
-}
-
-@OptIn(ExperimentalTvMaterial3Api::class)
-@Composable
-private fun CategoryChip(
-    label: String,
-    selected: Boolean,
+private fun PlaylistUrlButton(
     onClick: () -> Unit,
+    onMoveDown: () -> Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val shape = CircleShape
-    val colors = MaterialTheme.colorScheme
-
-    Surface(
+    Button(
         onClick = onClick,
-        modifier = modifier,
-        shape = ClickableSurfaceDefaults.shape(shape),
-        colors = ClickableSurfaceDefaults.colors(
-            containerColor = if (selected) colors.primary else Color.White.copy(alpha = 0.06f),
-            contentColor = if (selected) colors.onPrimary else colors.onSurfaceVariant,
-            focusedContainerColor = if (selected) colors.primary else Color.White.copy(alpha = 0.14f),
-            focusedContentColor = if (selected) colors.onPrimary else colors.onSurface,
-        ),
-        border = ClickableSurfaceDefaults.border(
-            border = Border(
-                border = BorderStroke(
-                    width = 1.dp,
-                    color = if (selected) Color.Transparent else Color.White.copy(alpha = 0.08f),
-                ),
-                shape = shape,
-            ),
-            focusedBorder = Border(
-                border = BorderStroke(width = 2.dp, color = Color.White),
-                shape = shape,
-            ),
-        ),
-        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.04f),
+        modifier = modifier.onKeyEvent { event ->
+            if (event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown) {
+                onMoveDown()
+            } else {
+                false
+            }
+        },
     ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-            maxLines = 1,
-            modifier = Modifier.padding(horizontal = 18.dp, vertical = 9.dp),
+        Icon(
+            imageVector = Icons.Rounded.Settings,
+            contentDescription = null,
+            modifier = Modifier.size(18.dp),
         )
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(text = stringResource(R.string.playlist_url_edit_short))
     }
 }
-
 @Composable
 private fun RadioBackground() {
     val background = MaterialTheme.colorScheme.background
