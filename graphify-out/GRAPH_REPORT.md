@@ -1,7 +1,7 @@
 # Graph Report - JetStreamCompose  (2026-12-28)
 
 ## Corpus Check
-- 35 files · ~22,691 words
+- 35 files · ~22,714 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `638466f0`
+- Built from commit: `f1e90d89`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

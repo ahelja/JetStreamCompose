@@ -338,9 +338,11 @@ private fun CoverflowScreen(
                             val station = stationAt(index) ?: return@items
                             val pitchPx = with(LocalDensity.current) { cardPitch.toPx() }
                             // Distanza continua dal centro (in miniature), aggiornata ad ogni frame di scroll.
+                            // La differenza tra indici va fatta in Int: gli indici virtuali sono ~1e9
+                            // e in Float perderebbero la precisione, azzerando l'effetto.
                             val distanceProvider: () -> Float = {
-                                index - (listState.firstVisibleItemIndex +
-                                    listState.firstVisibleItemScrollOffset / pitchPx)
+                                (index - listState.firstVisibleItemIndex) -
+                                    listState.firstVisibleItemScrollOffset / pitchPx
                             }
 
                             val isCenter = index == centeredIndex
