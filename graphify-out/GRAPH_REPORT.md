@@ -1,16 +1,16 @@
 # Graph Report - JetStreamCompose  (2026-12-28)
 
 ## Corpus Check
-- 35 files · ~22,545 words
+- 35 files · ~22,691 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 194 nodes · 253 edges · 29 communities (20 shown, 9 thin omitted)
+- 196 nodes · 256 edges · 29 communities (20 shown, 9 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 7 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6f106e4e`
+- Built from commit: `638466f0`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -43,8 +43,8 @@
 ## God Nodes (most connected - your core abstractions)
 1. `RadioViewModel` - 23 edges
 2. `RadioStation` - 15 edges
-3. `What You Must Do When Invoked` - 12 edges
-4. `CoverflowScreen()` - 11 edges
+3. `CoverflowScreen()` - 12 edges
+4. `What You Must Do When Invoked` - 12 edges
 5. `NowPlayingPanel()` - 11 edges
 6. `/graphify` - 10 edges
 7. `Build per Xiaomi MiTV-AFKR0 ("jaws") da GitHub Codespaces` - 10 edges
@@ -57,12 +57,12 @@
   jetstream/src/main/java/com/google/jetstream/presentation/RadioApp.kt → jetstream/src/main/java/com/google/jetstream/presentation/components/NowPlaying.kt
 - `RadioRepository` --references--> `RadioStation`  [EXTRACTED]
   jetstream/src/main/java/com/google/jetstream/data/RadioRepository.kt → jetstream/src/main/java/com/google/jetstream/data/RadioStation.kt
-- `NowPlayingBar()` --references--> `RadioStation`  [EXTRACTED]
-  jetstream/src/main/java/com/google/jetstream/presentation/components/NowPlaying.kt → jetstream/src/main/java/com/google/jetstream/data/RadioStation.kt
-- `NowPlayingPanel()` --references--> `RadioStation`  [EXTRACTED]
-  jetstream/src/main/java/com/google/jetstream/presentation/components/NowPlaying.kt → jetstream/src/main/java/com/google/jetstream/data/RadioStation.kt
-- `StationArtwork()` --references--> `RadioStation`  [EXTRACTED]
-  jetstream/src/main/java/com/google/jetstream/presentation/components/StationCard.kt → jetstream/src/main/java/com/google/jetstream/data/RadioStation.kt
+- `CoverflowScreen()` --references--> `RadioStation`  [EXTRACTED]
+  jetstream/src/main/java/com/google/jetstream/presentation/RadioApp.kt → jetstream/src/main/java/com/google/jetstream/data/RadioStation.kt
+- `RadioViewModel` --references--> `RadioStation`  [EXTRACTED]
+  jetstream/src/main/java/com/google/jetstream/presentation/RadioViewModel.kt → jetstream/src/main/java/com/google/jetstream/data/RadioStation.kt
+- `RadioApp()` --references--> `RadioViewModel`  [EXTRACTED]
+  jetstream/src/main/java/com/google/jetstream/presentation/RadioApp.kt → jetstream/src/main/java/com/google/jetstream/presentation/RadioViewModel.kt
 
 ## Import Cycles
 - None detected.
@@ -71,11 +71,11 @@
 
 ### Community 0 - "Community 0"
 Cohesion: 0.12
-Nodes (8): AndroidViewModel, RadioStation, MediaController, MediaItem, Player, RadioViewModel, toMediaItem(), StateFlow
+Nodes (7): AndroidViewModel, MediaController, MediaItem, Player, RadioViewModel, toMediaItem(), StateFlow
 
 ### Community 1 - "Community 1"
-Cohesion: 0.24
-Nodes (18): Boolean, Color, BufferingDots(), EmptyNowPlaying(), LiveBadge(), NowPlayingBar(), NowPlayingPanel(), PlaybackError() (+10 more)
+Cohesion: 0.23
+Nodes (19): Boolean, Color, BufferingDots(), EmptyNowPlaying(), LiveBadge(), NowPlayingBar(), NowPlayingPanel(), PlaybackError() (+11 more)
 
 ### Community 2 - "Community 2"
 Cohesion: 0.16
@@ -90,8 +90,8 @@ Cohesion: 0.18
 Nodes (10): Build per Xiaomi MiTV-AFKR0 ("jaws") da GitHub Codespaces, Comandi, Controllare le ABI, Firma dell'APK release, Il device, Installare sulla TV, Note, Perché appare "App not installed" (+2 more)
 
 ### Community 5 - "Community 5"
-Cohesion: 0.35
-Nodes (11): Float, FocusRequester, CoverflowScreen(), LoadingScreen(), PlaylistUrlButton(), PlaylistUrlScreen(), RadioActions, RadioApp() (+3 more)
+Cohesion: 0.29
+Nodes (13): Float, FocusRequester, Int, alignedVirtualIndex(), CoverflowScreen(), LoadingScreen(), PlaylistUrlButton(), PlaylistUrlScreen() (+5 more)
 
 ### Community 6 - "Community 6"
 Cohesion: 0.20
@@ -139,13 +139,13 @@ _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `RadioViewModel` connect `Community 0` to `Community 1`, `Community 2`, `Community 5`?**
   _High betweenness centrality (0.069) - this node is a cross-community bridge._
-- **Why does `RadioStation` connect `Community 0` to `Community 1`, `Community 2`, `Community 5`?**
-  _High betweenness centrality (0.061) - this node is a cross-community bridge._
+- **Why does `RadioStation` connect `Community 1` to `Community 0`, `Community 2`, `Community 5`?**
+  _High betweenness centrality (0.062) - this node is a cross-community bridge._
 - **Why does `RadioApp()` connect `Community 5` to `Community 0`, `Community 9`?**
-  _High betweenness centrality (0.041) - this node is a cross-community bridge._
+  _High betweenness centrality (0.042) - this node is a cross-community bridge._
 - **What connects `publish-github-release.sh script`, `verify-apk.sh script`, `Usage` to the rest of the system?**
   _60 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.1225296442687747 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.12380952380952381 - nodes in this community are weakly interconnected._
 - **Should `Community 3` be split into smaller, more focused modules?**
   _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._

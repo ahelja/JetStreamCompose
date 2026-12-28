@@ -280,7 +280,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "data_radiostation",
-      "community": 0,
+      "community": 1,
       "norm_label": "radiostation.kt"
     },
     {
@@ -290,7 +290,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "data_radiostation_radiostation",
-      "community": 0,
+      "community": 1,
       "norm_label": "radiostation"
     },
     {
@@ -397,7 +397,7 @@
       "label": "RadioApp()",
       "file_type": "code",
       "source_file": "jetstream/src/main/java/com/google/jetstream/presentation/RadioApp.kt",
-      "source_location": "L88",
+      "source_location": "L93",
       "_origin": "ast",
       "id": "presentation_radioapp_radioapp",
       "community": 5,
@@ -407,7 +407,7 @@
       "label": "CoverflowScreen()",
       "file_type": "code",
       "source_file": "jetstream/src/main/java/com/google/jetstream/presentation/RadioApp.kt",
-      "source_location": "L166",
+      "source_location": "L171",
       "_origin": "ast",
       "id": "presentation_radioapp_coverflowscreen",
       "community": 5,
@@ -427,7 +427,7 @@
       "label": "CoverflowCard()",
       "file_type": "code",
       "source_file": "jetstream/src/main/java/com/google/jetstream/presentation/RadioApp.kt",
-      "source_location": "L391",
+      "source_location": "L409",
       "_origin": "ast",
       "id": "presentation_radioapp_coverflowcard",
       "community": 1,
@@ -444,10 +444,30 @@
       "norm_label": "modifier"
     },
     {
+      "label": "alignedVirtualIndex()",
+      "file_type": "code",
+      "source_file": "jetstream/src/main/java/com/google/jetstream/presentation/RadioApp.kt",
+      "source_location": "L501",
+      "_origin": "ast",
+      "id": "presentation_radioapp_alignedvirtualindex",
+      "community": 5,
+      "norm_label": "alignedvirtualindex()"
+    },
+    {
+      "label": "Int",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "int",
+      "community": 5,
+      "norm_label": "int"
+    },
+    {
       "label": "smoothStep()",
       "file_type": "code",
       "source_file": "jetstream/src/main/java/com/google/jetstream/presentation/RadioApp.kt",
-      "source_location": "L484",
+      "source_location": "L509",
       "_origin": "ast",
       "id": "presentation_radioapp_smoothstep",
       "community": 5,
@@ -467,7 +487,7 @@
       "label": "PlaylistUrlButton()",
       "file_type": "code",
       "source_file": "jetstream/src/main/java/com/google/jetstream/presentation/RadioApp.kt",
-      "source_location": "L486",
+      "source_location": "L511",
       "_origin": "ast",
       "id": "presentation_radioapp_playlisturlbutton",
       "community": 5,
@@ -477,7 +497,7 @@
       "label": "RadioBackground()",
       "file_type": "code",
       "source_file": "jetstream/src/main/java/com/google/jetstream/presentation/RadioApp.kt",
-      "source_location": "L512",
+      "source_location": "L549",
       "_origin": "ast",
       "id": "presentation_radioapp_radiobackground",
       "community": 5,
@@ -487,7 +507,7 @@
       "label": "LoadingScreen()",
       "file_type": "code",
       "source_file": "jetstream/src/main/java/com/google/jetstream/presentation/RadioApp.kt",
-      "source_location": "L555",
+      "source_location": "L592",
       "_origin": "ast",
       "id": "presentation_radioapp_loadingscreen",
       "community": 5,
@@ -497,7 +517,7 @@
       "label": "PlaylistUrlScreen()",
       "file_type": "code",
       "source_file": "jetstream/src/main/java/com/google/jetstream/presentation/RadioApp.kt",
-      "source_location": "L596",
+      "source_location": "L634",
       "_origin": "ast",
       "id": "presentation_radioapp_playlisturlscreen",
       "community": 5,
@@ -507,7 +527,7 @@
       "label": "RadioActions",
       "file_type": "code",
       "source_file": "jetstream/src/main/java/com/google/jetstream/presentation/RadioApp.kt",
-      "source_location": "L727",
+      "source_location": "L766",
       "_origin": "ast",
       "id": "presentation_radioapp_radioactions",
       "community": 5,
@@ -2691,6 +2711,16 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "jetstream/src/main/java/com/google/jetstream/presentation/RadioApp.kt",
+      "source_location": "L501",
+      "weight": 1.0,
+      "source": "presentation_radioapp",
+      "target": "presentation_radioapp_alignedvirtualindex",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "jetstream/src/main/java/com/google/jetstream/presentation/RadioApp.kt",
       "source_location": "L393",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -2773,9 +2803,9 @@
       "source_file": "jetstream/src/main/java/com/google/jetstream/presentation/RadioApp.kt",
       "source_location": "L484",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "presentation_radioapp",
-      "target": "presentation_radioapp_smoothstep",
-      "confidence_score": 1.0
+      "target": "presentation_radioapp_smoothstep"
     },
     {
       "relation": "calls",
@@ -2870,6 +2900,17 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "jetstream/src/main/java/com/google/jetstream/presentation/RadioApp.kt",
+      "source_location": "L189",
+      "weight": 1.0,
+      "source": "presentation_radioapp_coverflowscreen",
+      "target": "presentation_radioapp_alignedvirtualindex",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "jetstream/src/main/java/com/google/jetstream/presentation/RadioApp.kt",
       "source_location": "L368",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -2905,9 +2946,9 @@
       "source_file": "jetstream/src/main/java/com/google/jetstream/presentation/RadioApp.kt",
       "source_location": "L338",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "presentation_radioapp_coverflowscreen",
-      "target": "presentation_radioapp_smoothstep",
-      "confidence_score": 1.0
+      "target": "presentation_radioapp_smoothstep"
     },
     {
       "relation": "references",
@@ -3067,12 +3108,23 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "jetstream/src/main/java/com/google/jetstream/presentation/RadioApp.kt",
+      "source_location": "L501",
+      "weight": 1.0,
+      "context": "return_type",
+      "source": "presentation_radioapp_alignedvirtualindex",
+      "target": "int",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "jetstream/src/main/java/com/google/jetstream/presentation/RadioApp.kt",
       "source_location": "L484",
       "weight": 1.0,
       "context": "return_type",
+      "confidence_score": 1.0,
       "source": "presentation_radioapp_smoothstep",
-      "target": "float",
-      "confidence_score": 1.0
+      "target": "float"
     },
     {
       "relation": "calls",
@@ -4612,5 +4664,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "6f106e4e88c376ae55f0a6cf4dc55faaa437cf25"
+  "built_at_commit": "638466f030ccb6a70c7fe111105b28fe7af0b551"
 }

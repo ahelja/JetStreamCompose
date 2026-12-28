@@ -40,6 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -65,13 +66,17 @@ import com.google.jetstream.presentation.components.BufferingDots
 import com.google.jetstream.presentation.components.EqualizerBars
 import com.google.jetstream.presentation.components.StationArtwork
 import kotlinx.coroutines.delay
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.lazy.itemsIndexed as lazyItemsIndexed
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.graphics.graphicsLayer
@@ -180,7 +185,9 @@ private fun CoverflowScreen(
         val idx = stations.indexOfFirst { it.id == playback.currentStationId }
         if (idx >= 0) idx else 0
     }
-    val listState = rememberLazyListState(initialFirstVisibleItemIndex = initialIndex)
+    val listState = rememberLazyListState(
+        initialFirstVisibleItemIndex = alignedVirtualIndex(initialIndex, stations.size),
+    )
     val flingBehavior = rememberSnapFlingBehavior(lazyListState = listState)
     val scope = rememberCoroutineScope()
 
@@ -192,56 +199,66 @@ private fun CoverflowScreen(
                 val layoutInfo = listState.layoutInfo
                 val visible = layoutInfo.visibleItemsInfo
                 if (visible.isEmpty()) {
-                    listState.firstVisibleItemIndex.coerceIn(0, (stations.size - 1).coerceAtLeast(0))
+                    listState.firstVisibleItemIndex
                 } else {
                     val viewportCenter = (layoutInfo.viewportStartOffset + layoutInfo.viewportEndOffset) / 2
                     visible.minByOrNull { item ->
                         val itemCenter = item.offset + item.size / 2
                         abs(itemCenter - viewportCenter)
-                    }?.index?.coerceIn(0, stations.lastIndex) ?: 0
+                    }?.index ?: listState.firstVisibleItemIndex
                 }
             }
         }
     }
 
-    // When filter/group changes, keep selection sensible.
-    LaunchedEffect(uiState.selectedGroup) {
+    // Ultimo indice (virtuale) verso cui abbiamo gia' avviato uno scroll: evita di riavviare l'animazione.
+    val requestedIndex = remember {
+        intArrayOf(alignedVirtualIndex(initialIndex, stations.size))
+    }
+
+    // When the playlist/filter changes, keep the selection sensible.
+    LaunchedEffect(uiState.selectedGroup, stations.size) {
         if (stations.isEmpty()) return@LaunchedEffect
         val currentIdx = stations.indexOfFirst { it.id == playback.currentStationId }
-        val target = if (currentIdx >= 0) currentIdx else 0
+        val target = alignedVirtualIndex(if (currentIdx >= 0) currentIdx else 0, stations.size)
+        requestedIndex[0] = target
         listState.scrollToItem(target)
     }
 
-    // Ultimo indice verso cui abbiamo gia' avviato uno scroll: evita di riavviare l'animazione.
-    val requestedIndex = remember { intArrayOf(initialIndex) }
-
     // When current station changes externally (next/prev from service), scroll to it
     LaunchedEffect(playback.currentStationId, stations) {
+        if (stations.isEmpty()) return@LaunchedEffect
         val idx = stations.indexOfFirst { it.id == playback.currentStationId }
-        if (idx >= 0 && idx != requestedIndex[0]) {
-            requestedIndex[0] = idx
-            listState.animateScrollToItem(idx)
+        if (idx >= 0 && idx != Math.floorMod(requestedIndex[0], stations.size)) {
+            // Shortest way around the loop
+            val size = stations.size
+            var delta = Math.floorMod(idx - requestedIndex[0], size)
+            if (delta > size / 2) delta -= size
+            val target = requestedIndex[0] + delta
+            requestedIndex[0] = target
+            listState.animateScrollToItem(target)
         }
     }
 
+    fun stationAt(virtualIndex: Int): RadioStation? =
+        if (stations.isEmpty()) null else stations[Math.floorMod(virtualIndex, stations.size)]
+
     fun moveTo(index: Int) {
         if (stations.isEmpty()) return
-        val target = index.coerceIn(0, stations.lastIndex)
-        requestedIndex[0] = target
-        scope.launch { listState.animateScrollToItem(target) }
+        requestedIndex[0] = index
+        scope.launch { listState.animateScrollToItem(index) }
     }
 
     fun moveBy(delta: Int) {
         if (stations.isEmpty()) return
         val base = if (listState.isScrollInProgress) requestedIndex[0] else centeredIndex
-        val target = (base + delta).coerceIn(0, stations.lastIndex)
-        if (target == base) return
+        val target = base + delta
         moveTo(target)
-        stations.getOrNull(target)?.let { actions.onStationSelected(it) }
+        stationAt(target)?.let { actions.onStationSelected(it) }
     }
 
     fun handleSelectOrPlay() {
-        val station = stations.getOrNull(centeredIndex) ?: return
+        val station = stationAt(centeredIndex) ?: return
         if (station.id == playback.currentStationId) {
             actions.onTogglePlayPause()
         } else {
@@ -317,7 +334,8 @@ private fun CoverflowScreen(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        lazyItemsIndexed(stations, key = { _, s -> s.id }) { index, station ->
+                        items(count = COVERFLOW_ITEM_COUNT, key = { it }) { index ->
+                            val station = stationAt(index) ?: return@items
                             val pitchPx = with(LocalDensity.current) { cardPitch.toPx() }
                             // Distanza continua dal centro (in miniature), aggiornata ad ogni frame di scroll.
                             val distanceProvider: () -> Float = {
@@ -476,6 +494,13 @@ private fun CoverflowCard(
     }
 }
 
+// Lista "infinita": gli indici virtuali partono da meta' e si mappano sulle stazioni con il modulo.
+private const val COVERFLOW_ITEM_COUNT = Int.MAX_VALUE
+private const val COVERFLOW_VIRTUAL_START = 1_000_000_000
+
+private fun alignedVirtualIndex(realIndex: Int, size: Int): Int =
+    if (size <= 0) 0 else (COVERFLOW_VIRTUAL_START / size) * size + realIndex
+
 private const val COVERFLOW_VISIBLE_SIDE = 4f
 private const val COVERFLOW_COMPOSED_RANGE = 6
 private const val COVERFLOW_CENTER_SCALE = 1.2f
@@ -490,23 +515,35 @@ private fun PlaylistUrlButton(
     onMoveDown: () -> Boolean,
     modifier: Modifier = Modifier,
 ) {
+    var focused by remember { mutableStateOf(false) }
+
     Button(
         onClick = onClick,
-        modifier = modifier.onKeyEvent { event ->
-            if (event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown) {
-                onMoveDown()
-            } else {
-                false
-            }
-        },
+        modifier = modifier
+            .onFocusChanged { focused = it.hasFocus }
+            .onKeyEvent { event ->
+                if (event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown) {
+                    onMoveDown()
+                } else {
+                    false
+                }
+            },
     ) {
         Icon(
             imageVector = Icons.Rounded.Settings,
-            contentDescription = null,
+            contentDescription = stringResource(R.string.playlist_url_edit),
             modifier = Modifier.size(18.dp),
         )
-        Spacer(modifier = Modifier.width(8.dp))
-        Text(text = stringResource(R.string.playlist_url_edit_short))
+        AnimatedVisibility(
+            visible = focused,
+            enter = expandHorizontally() + fadeIn(),
+            exit = shrinkHorizontally() + fadeOut(),
+        ) {
+            Row {
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(text = stringResource(R.string.playlist_url_edit_short))
+            }
+        }
     }
 }
 @Composable
@@ -579,6 +616,7 @@ private fun LoadingScreen() {
         Text(
             text = stringResource(R.string.loading_stations),
             style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onSurface,
             fontWeight = FontWeight.SemiBold,
         )
         Spacer(modifier = Modifier.height(10.dp))
@@ -627,6 +665,7 @@ private fun PlaylistUrlScreen(
         Text(
             text = stringResource(R.string.playlist_url_title),
             style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onSurface,
             fontWeight = FontWeight.SemiBold,
             textAlign = TextAlign.Center,
         )
