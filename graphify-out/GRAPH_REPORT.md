@@ -1,16 +1,16 @@
-# Graph Report - JetStreamCompose  (2026-12-27)
+# Graph Report - JetStreamCompose  (2026-12-28)
 
 ## Corpus Check
-- 35 files · ~22,540 words
+- 35 files · ~22,545 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 192 nodes · 250 edges · 29 communities (20 shown, 9 thin omitted)
+- 194 nodes · 253 edges · 29 communities (20 shown, 9 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 7 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `62cd0823`
+- Built from commit: `6f106e4e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -44,8 +44,8 @@
 1. `RadioViewModel` - 23 edges
 2. `RadioStation` - 15 edges
 3. `What You Must Do When Invoked` - 12 edges
-4. `NowPlayingPanel()` - 11 edges
-5. `CoverflowScreen()` - 10 edges
+4. `CoverflowScreen()` - 11 edges
+5. `NowPlayingPanel()` - 11 edges
 6. `/graphify` - 10 edges
 7. `Build per Xiaomi MiTV-AFKR0 ("jaws") da GitHub Codespaces` - 10 edges
 8. `RadioApp()` - 9 edges
@@ -90,8 +90,8 @@ Cohesion: 0.18
 Nodes (10): Build per Xiaomi MiTV-AFKR0 ("jaws") da GitHub Codespaces, Comandi, Controllare le ABI, Firma dell'APK release, Il device, Installare sulla TV, Note, Perché appare "App not installed" (+2 more)
 
 ### Community 5 - "Community 5"
-Cohesion: 0.44
-Nodes (9): FocusRequester, CoverflowScreen(), LoadingScreen(), PlaylistUrlButton(), PlaylistUrlScreen(), RadioActions, RadioApp(), RadioBackground() (+1 more)
+Cohesion: 0.35
+Nodes (11): Float, FocusRequester, CoverflowScreen(), LoadingScreen(), PlaylistUrlButton(), PlaylistUrlScreen(), RadioActions, RadioApp() (+3 more)
 
 ### Community 6 - "Community 6"
 Cohesion: 0.20
@@ -140,9 +140,9 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `RadioViewModel` connect `Community 0` to `Community 1`, `Community 2`, `Community 5`?**
   _High betweenness centrality (0.069) - this node is a cross-community bridge._
 - **Why does `RadioStation` connect `Community 0` to `Community 1`, `Community 2`, `Community 5`?**
-  _High betweenness centrality (0.060) - this node is a cross-community bridge._
+  _High betweenness centrality (0.061) - this node is a cross-community bridge._
 - **Why does `RadioApp()` connect `Community 5` to `Community 0`, `Community 9`?**
-  _High betweenness centrality (0.040) - this node is a cross-community bridge._
+  _High betweenness centrality (0.041) - this node is a cross-community bridge._
 - **What connects `publish-github-release.sh script`, `verify-apk.sh script`, `Usage` to the rest of the system?**
   _60 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**

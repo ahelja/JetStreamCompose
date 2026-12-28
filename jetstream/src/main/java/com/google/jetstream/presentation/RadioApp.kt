@@ -44,6 +44,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -64,8 +65,6 @@ import com.google.jetstream.presentation.components.BufferingDots
 import com.google.jetstream.presentation.components.EqualizerBars
 import com.google.jetstream.presentation.components.StationArtwork
 import kotlinx.coroutines.delay
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
@@ -213,18 +212,32 @@ private fun CoverflowScreen(
         listState.scrollToItem(target)
     }
 
+    // Ultimo indice verso cui abbiamo gia' avviato uno scroll: evita di riavviare l'animazione.
+    val requestedIndex = remember { intArrayOf(initialIndex) }
+
     // When current station changes externally (next/prev from service), scroll to it
     LaunchedEffect(playback.currentStationId, stations) {
         val idx = stations.indexOfFirst { it.id == playback.currentStationId }
-        if (idx >= 0 && idx != listState.firstVisibleItemIndex) {
+        if (idx >= 0 && idx != requestedIndex[0]) {
+            requestedIndex[0] = idx
             listState.animateScrollToItem(idx)
         }
     }
 
-    fun scrollTo(index: Int) {
+    fun moveTo(index: Int) {
         if (stations.isEmpty()) return
         val target = index.coerceIn(0, stations.lastIndex)
+        requestedIndex[0] = target
         scope.launch { listState.animateScrollToItem(target) }
+    }
+
+    fun moveBy(delta: Int) {
+        if (stations.isEmpty()) return
+        val base = if (listState.isScrollInProgress) requestedIndex[0] else centeredIndex
+        val target = (base + delta).coerceIn(0, stations.lastIndex)
+        if (target == base) return
+        moveTo(target)
+        stations.getOrNull(target)?.let { actions.onStationSelected(it) }
     }
 
     fun handleSelectOrPlay() {
@@ -248,15 +261,11 @@ private fun CoverflowScreen(
                     if (event.type != KeyEventType.KeyDown) return@onKeyEvent false
                     when (event.key) {
                         Key.DirectionRight -> {
-                            val next = (centeredIndex + 1).coerceAtMost(stations.lastIndex.coerceAtLeast(0))
-                            scrollTo(next)
-                            stations.getOrNull(next)?.let { actions.onStationSelected(it) }
+                            moveBy(1)
                             true
                         }
                         Key.DirectionLeft -> {
-                            val prev = (centeredIndex - 1).coerceAtLeast(0)
-                            scrollTo(prev)
-                            stations.getOrNull(prev)?.let { actions.onStationSelected(it) }
+                            moveBy(-1)
                             true
                         }
                         Key.DirectionUp -> {
@@ -270,7 +279,6 @@ private fun CoverflowScreen(
                     }
                 }
         ) {
-            val isWide = maxWidth >= 900.dp
             val cardSize = when {
                 maxWidth >= 1200.dp -> 320.dp
                 maxWidth >= 900.dp -> 260.dp
@@ -280,7 +288,7 @@ private fun CoverflowScreen(
             // Passo tra le miniature: le laterali si sovrappongono come nel Cover Flow di Apple.
             val cardPitch = cardSize * 0.2f
             // Distanza extra tra la miniatura centrale e le prime laterali.
-            val centerGap = cardSize * 0.55f
+            val centerGap = cardSize * 0.8f
             val sidePadding = ((maxWidth - cardSize) / 2).coerceAtLeast(24.dp)
 
             if (stations.isEmpty()) {
@@ -298,8 +306,7 @@ private fun CoverflowScreen(
                 // Coverflow carousel
                 Box(
                     modifier = Modifier
-                        .fillMaxSize()
-                        .padding(top = if (isWide) 64.dp else 56.dp),
+                        .fillMaxSize(),
                     contentAlignment = Alignment.Center,
                 ) {
                     LazyRow(
@@ -311,47 +318,58 @@ private fun CoverflowScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         lazyItemsIndexed(stations, key = { _, s -> s.id }) { index, station ->
-                            val distance = (index - centeredIndex).toFloat()
-                            val direction = sign(distance)
-                            val rotation by animateFloatAsState(
-                                targetValue = direction * -68f,
-                                animationSpec = spring(stiffness = 260f, dampingRatio = 0.85f),
-                                label = "rot-$index",
-                            )
-                            val translationDp by animateFloatAsState(
-                                targetValue = direction * (centerGap - cardPitch).value,
-                                animationSpec = spring(stiffness = 260f, dampingRatio = 0.85f),
-                                label = "tx-$index",
-                            )
+                            val pitchPx = with(LocalDensity.current) { cardPitch.toPx() }
+                            // Distanza continua dal centro (in miniature), aggiornata ad ogni frame di scroll.
+                            val distanceProvider: () -> Float = {
+                                index - (listState.firstVisibleItemIndex +
+                                    listState.firstVisibleItemScrollOffset / pitchPx)
+                            }
 
                             val isCenter = index == centeredIndex
                             val isCurrent = station.id == playback.currentStationId
+                            val isNear = abs(index - centeredIndex) <= COVERFLOW_COMPOSED_RANGE
 
                             Box(
                                 modifier = Modifier
-                                    .zIndex(-abs(distance))
+                                    .zIndex(-abs(index - centeredIndex).toFloat())
                                     .size(cardSize)
                                     .graphicsLayer {
-                                        rotationY = rotation
-                                        translationX = translationDp * density
+                                        val d = distanceProvider()
+                                        val t = smoothStep(abs(d).coerceAtMost(1f))
+                                        rotationY = -sign(d) * 68f * t
+                                        translationX = sign(d) * (centerGap - cardPitch).toPx() * t
+                                        val scale = 1f + (COVERFLOW_CENTER_SCALE - 1f) * (1f - t)
+                                        scaleX = scale
+                                        scaleY = scale
+                                        alpha = (COVERFLOW_VISIBLE_SIDE + 1f - abs(d)).coerceIn(0f, 1f)
                                         cameraDistance = 16f * density
                                     }
-                                    .clickable {
-                                        if (isCenter) {
-                                            handleSelectOrPlay()
+                                    .then(
+                                        if (isNear) {
+                                            Modifier.clickable {
+                                                if (isCenter) {
+                                                    handleSelectOrPlay()
+                                                } else {
+                                                    moveTo(index)
+                                                }
+                                            }
                                         } else {
-                                            scope.launch { listState.animateScrollToItem(index) }
-                                        }
-                                    },
+                                            Modifier
+                                        },
+                                    ),
                                 contentAlignment = Alignment.Center,
                             ) {
-                                CoverflowCard(
-                                    station = station,
-                                    isCenter = isCenter,
-                                    isCurrent = isCurrent,
-                                    isPlaying = isCurrent && playback.isPlaying,
-                                    modifier = Modifier.fillMaxSize(),
-                                )
+                                if (isNear) {
+                                    CoverflowCard(
+                                        station = station,
+                                        isCenter = isCenter,
+                                        isPlaying = isCurrent && playback.isPlaying,
+                                        dimAlpha = {
+                                            COVERFLOW_SIDE_DIM * smoothStep(abs(distanceProvider()).coerceAtMost(1f))
+                                        },
+                                        modifier = Modifier.fillMaxSize(),
+                                    )
+                                }
                             }
                         }
                     }
@@ -375,27 +393,16 @@ private fun CoverflowScreen(
 private fun CoverflowCard(
     station: RadioStation,
     isCenter: Boolean,
-    isCurrent: Boolean,
     isPlaying: Boolean,
+    dimAlpha: () -> Float,
     modifier: Modifier = Modifier,
 ) {
     val shape = RoundedCornerShape(4.dp)
-    val borderColor = when {
-        isCurrent -> MaterialTheme.colorScheme.primary
-        isCenter -> Color.White.copy(alpha = 0.85f)
-        else -> Color.White.copy(alpha = 0.12f)
-    }
-    val borderWidth = when {
-        isCurrent -> 2.5.dp
-        isCenter -> 2.dp
-        else -> 1.dp
-    }
 
     Box(
         modifier = modifier
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.25f))
-            .border(borderWidth, borderColor, shape),
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.25f)),
     ) {
         StationArtwork(
             station = station,
@@ -413,43 +420,6 @@ private fun CoverflowCard(
                 ),
         )
 
-        // Group pill
-        Text(
-            text = station.group.uppercase(),
-            style = MaterialTheme.typography.labelSmall,
-            color = Color.White,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier
-                .align(Alignment.TopStart)
-                .padding(12.dp)
-                .clip(RoundedCornerShape(50))
-                .background(Color.Black.copy(alpha = 0.45f))
-                .padding(horizontal = 10.dp, vertical = 5.dp),
-        )
-
-        // Center indicator / playing state
-        if (isCurrent) {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(12.dp)
-                    .clip(RoundedCornerShape(50))
-                    .background(
-                        if (isPlaying) MaterialTheme.colorScheme.primary
-                        else Color.Black.copy(alpha = 0.55f)
-                    )
-                    .padding(horizontal = 10.dp, vertical = 5.dp),
-            ) {
-                Text(
-                    text = stringResource(if (isPlaying) R.string.live else R.string.paused),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = if (isPlaying) MaterialTheme.colorScheme.onPrimary else Color.White,
-                    fontWeight = FontWeight.Bold,
-                )
-            }
-        }
-
         // Play indicator on center card
         if (isCenter) {
             Box(
@@ -462,7 +432,7 @@ private fun CoverflowCard(
                     .border(1.dp, Color.White.copy(alpha = 0.35f), CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
-                if (isCurrent && isPlaying) {
+                if (isPlaying) {
                     EqualizerBars(
                         color = MaterialTheme.colorScheme.primary,
                         active = true,
@@ -495,8 +465,23 @@ private fun CoverflowCard(
                 overflow = TextOverflow.Ellipsis,
             )
         }
+
+        // Scurisce le miniature che non sono al centro
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer { alpha = dimAlpha() }
+                .background(Color.Black),
+        )
     }
 }
+
+private const val COVERFLOW_VISIBLE_SIDE = 4f
+private const val COVERFLOW_COMPOSED_RANGE = 6
+private const val COVERFLOW_CENTER_SCALE = 1.2f
+private const val COVERFLOW_SIDE_DIM = 0.5f
+
+private fun smoothStep(x: Float): Float = x * x * (3f - 2f * x)
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
