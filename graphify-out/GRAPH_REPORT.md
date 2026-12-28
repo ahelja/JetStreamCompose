@@ -1,16 +1,16 @@
 # Graph Report - JetStreamCompose  (2026-12-28)
 
 ## Corpus Check
-- 35 files · ~22,714 words
+- 36 files · ~149,848 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 196 nodes · 256 edges · 29 communities (20 shown, 9 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 7 edges (avg confidence: 0.8)
+- 209 nodes · 282 edges · 29 communities (20 shown, 9 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 7 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f1e90d89`
+- Built from commit: `97738105`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -57,12 +57,12 @@
   jetstream/src/main/java/com/google/jetstream/presentation/RadioApp.kt → jetstream/src/main/java/com/google/jetstream/presentation/components/NowPlaying.kt
 - `RadioRepository` --references--> `RadioStation`  [EXTRACTED]
   jetstream/src/main/java/com/google/jetstream/data/RadioRepository.kt → jetstream/src/main/java/com/google/jetstream/data/RadioStation.kt
-- `CoverflowScreen()` --references--> `RadioStation`  [EXTRACTED]
-  jetstream/src/main/java/com/google/jetstream/presentation/RadioApp.kt → jetstream/src/main/java/com/google/jetstream/data/RadioStation.kt
-- `RadioViewModel` --references--> `RadioStation`  [EXTRACTED]
-  jetstream/src/main/java/com/google/jetstream/presentation/RadioViewModel.kt → jetstream/src/main/java/com/google/jetstream/data/RadioStation.kt
-- `RadioApp()` --references--> `RadioViewModel`  [EXTRACTED]
-  jetstream/src/main/java/com/google/jetstream/presentation/RadioApp.kt → jetstream/src/main/java/com/google/jetstream/presentation/RadioViewModel.kt
+- `NowPlayingBar()` --references--> `RadioStation`  [EXTRACTED]
+  jetstream/src/main/java/com/google/jetstream/presentation/components/NowPlaying.kt → jetstream/src/main/java/com/google/jetstream/data/RadioStation.kt
+- `NowPlayingPanel()` --references--> `RadioStation`  [EXTRACTED]
+  jetstream/src/main/java/com/google/jetstream/presentation/components/NowPlaying.kt → jetstream/src/main/java/com/google/jetstream/data/RadioStation.kt
+- `StationArtwork()` --references--> `RadioStation`  [EXTRACTED]
+  jetstream/src/main/java/com/google/jetstream/presentation/components/StationCard.kt → jetstream/src/main/java/com/google/jetstream/data/RadioStation.kt
 
 ## Import Cycles
 - None detected.
@@ -71,19 +71,19 @@
 
 ### Community 0 - "Community 0"
 Cohesion: 0.12
-Nodes (7): AndroidViewModel, MediaController, MediaItem, Player, RadioViewModel, toMediaItem(), StateFlow
+Nodes (8): AndroidViewModel, RadioStation, MediaController, MediaItem, Player, RadioViewModel, toMediaItem(), StateFlow
 
 ### Community 1 - "Community 1"
-Cohesion: 0.23
-Nodes (19): Boolean, Color, BufferingDots(), EmptyNowPlaying(), LiveBadge(), NowPlayingBar(), NowPlayingPanel(), PlaybackError() (+11 more)
+Cohesion: 0.24
+Nodes (18): Boolean, Color, BufferingDots(), EmptyNowPlaying(), LiveBadge(), NowPlayingBar(), NowPlayingPanel(), PlaybackError() (+10 more)
 
 ### Community 2 - "Community 2"
 Cohesion: 0.16
 Nodes (6): PlaylistPreferences, PendingEntry, RadioPlaylistParser, RadioRepository, List, String
 
 ### Community 3 - "Community 3"
-Cohesion: 0.13
-Nodes (15): Part A - Structural extraction for code files, Part B - Semantic extraction (parallel subagents), Part C - Merge AST + semantic into final extraction, Step 0 - GitHub repos and multi-path merge (only if a URL or several paths), Step 1 - Ensure graphify is installed, Step 2.5 - Video and audio (only if video files detected), Step 2 - Detect files, Step 3 - Extract entities and relationships (+7 more)
+Cohesion: 0.08
+Nodes (24): For /graphify add and --watch, For /graphify query, For the commit hook and native CLAUDE.md integration, For --update and --cluster-only, /graphify, Honesty Rules, Interpreter guard for subcommands, Part A - Structural extraction for code files (+16 more)
 
 ### Community 4 - "Community 4"
 Cohesion: 0.18
@@ -94,8 +94,8 @@ Cohesion: 0.29
 Nodes (13): Float, FocusRequester, Int, alignedVirtualIndex(), CoverflowScreen(), LoadingScreen(), PlaylistUrlButton(), PlaylistUrlScreen() (+5 more)
 
 ### Community 6 - "Community 6"
-Cohesion: 0.20
-Nodes (9): For /graphify add and --watch, For /graphify query, For the commit hook and native CLAUDE.md integration, For --update and --cluster-only, /graphify, Honesty Rules, Interpreter guard for subcommands, Usage (+1 more)
+Cohesion: 0.33
+Nodes (12): Image, artwork_alpha(), circle_mask(), draw_tracked(), fit_font(), main(), make_banner(), Maschera morbida dell'illustrazione (tutto cio' che non e' il colore di sfondo). (+4 more)
 
 ### Community 7 - "Community 7"
 Cohesion: 0.28
@@ -138,14 +138,14 @@ Nodes (3): For --cluster-only, For --update (incremental re-extraction), graphif
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `RadioViewModel` connect `Community 0` to `Community 1`, `Community 2`, `Community 5`?**
-  _High betweenness centrality (0.069) - this node is a cross-community bridge._
-- **Why does `RadioStation` connect `Community 1` to `Community 0`, `Community 2`, `Community 5`?**
-  _High betweenness centrality (0.062) - this node is a cross-community bridge._
+  _High betweenness centrality (0.061) - this node is a cross-community bridge._
+- **Why does `RadioStation` connect `Community 0` to `Community 1`, `Community 2`, `Community 5`?**
+  _High betweenness centrality (0.055) - this node is a cross-community bridge._
 - **Why does `RadioApp()` connect `Community 5` to `Community 0`, `Community 9`?**
-  _High betweenness centrality (0.042) - this node is a cross-community bridge._
-- **What connects `publish-github-release.sh script`, `verify-apk.sh script`, `Usage` to the rest of the system?**
-  _60 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _High betweenness centrality (0.037) - this node is a cross-community bridge._
+- **What connects `Maschera morbida dell'illustrazione (tutto cio' che non e' il colore di sfondo).`, `publish-github-release.sh script`, `verify-apk.sh script` to the rest of the system?**
+  _61 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.12380952380952381 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1225296442687747 - nodes in this community are weakly interconnected._
 - **Should `Community 3` be split into smaller, more focused modules?**
-  _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08 - nodes in this community are weakly interconnected._

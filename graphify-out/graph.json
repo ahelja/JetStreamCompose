@@ -280,7 +280,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "data_radiostation",
-      "community": 1,
+      "community": 0,
       "norm_label": "radiostation.kt"
     },
     {
@@ -290,7 +290,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "data_radiostation_radiostation",
-      "community": 1,
+      "community": 0,
       "norm_label": "radiostation"
     },
     {
@@ -1044,6 +1044,136 @@
       "norm_label": ".ignoresentrieswithoutastreamurl()"
     },
     {
+      "label": "generate_icons.py",
+      "file_type": "code",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "scripts_generate_icons",
+      "community": 6,
+      "norm_label": "generate_icons.py"
+    },
+    {
+      "label": "artwork_alpha()",
+      "file_type": "code",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L33",
+      "_origin": "ast",
+      "id": "scripts_generate_icons_artwork_alpha",
+      "community": 6,
+      "norm_label": "artwork_alpha()"
+    },
+    {
+      "label": "Image",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "image",
+      "community": 6,
+      "norm_label": "image"
+    },
+    {
+      "label": "scaled_on_canvas()",
+      "file_type": "code",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L41",
+      "_origin": "ast",
+      "id": "scripts_generate_icons_scaled_on_canvas",
+      "community": 6,
+      "norm_label": "scaled_on_canvas()"
+    },
+    {
+      "label": "save_density()",
+      "file_type": "code",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L53",
+      "_origin": "ast",
+      "id": "scripts_generate_icons_save_density",
+      "community": 6,
+      "norm_label": "save_density()"
+    },
+    {
+      "label": "rounded_mask()",
+      "file_type": "code",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L64",
+      "_origin": "ast",
+      "id": "scripts_generate_icons_rounded_mask",
+      "community": 6,
+      "norm_label": "rounded_mask()"
+    },
+    {
+      "label": "circle_mask()",
+      "file_type": "code",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L70",
+      "_origin": "ast",
+      "id": "scripts_generate_icons_circle_mask",
+      "community": 6,
+      "norm_label": "circle_mask()"
+    },
+    {
+      "label": "draw_tracked()",
+      "file_type": "code",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L76",
+      "_origin": "ast",
+      "id": "scripts_generate_icons_draw_tracked",
+      "community": 6,
+      "norm_label": "draw_tracked()"
+    },
+    {
+      "label": "tracked_width()",
+      "file_type": "code",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L83",
+      "_origin": "ast",
+      "id": "scripts_generate_icons_tracked_width",
+      "community": 6,
+      "norm_label": "tracked_width()"
+    },
+    {
+      "label": "fit_font()",
+      "file_type": "code",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L87",
+      "_origin": "ast",
+      "id": "scripts_generate_icons_fit_font",
+      "community": 6,
+      "norm_label": "fit_font()"
+    },
+    {
+      "label": "make_banner()",
+      "file_type": "code",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L96",
+      "_origin": "ast",
+      "id": "scripts_generate_icons_make_banner",
+      "community": 6,
+      "norm_label": "make_banner()"
+    },
+    {
+      "label": "main()",
+      "file_type": "code",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L134",
+      "_origin": "ast",
+      "id": "scripts_generate_icons_main",
+      "community": 6,
+      "norm_label": "main()"
+    },
+    {
+      "label": "Maschera morbida dell'illustrazione (tutto cio' che non e' il colore di sfondo).",
+      "file_type": "rationale",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L34",
+      "_origin": "ast",
+      "id": "scripts_generate_icons_rationale_34",
+      "community": 6,
+      "norm_label": "maschera morbida dell'illustrazione (tutto cio' che non e' il colore di sfondo)."
+    },
+    {
       "label": "java-home.sh",
       "file_type": "code",
       "source_file": "scripts/java-home.sh",
@@ -1158,7 +1288,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "graphify_skill",
-      "community": 6,
+      "community": 3,
       "norm_label": "skill.md"
     },
     {
@@ -1168,7 +1298,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "graphify_skill_graphify",
-      "community": 6,
+      "community": 3,
       "norm_label": "/graphify"
     },
     {
@@ -1178,7 +1308,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "graphify_skill_usage",
-      "community": 6,
+      "community": 3,
       "norm_label": "usage"
     },
     {
@@ -1188,7 +1318,7 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "graphify_skill_what_graphify_is_for",
-      "community": 6,
+      "community": 3,
       "norm_label": "what graphify is for"
     },
     {
@@ -1348,7 +1478,7 @@
       "source_location": "L613",
       "_origin": "ast",
       "id": "graphify_skill_interpreter_guard_for_subcommands",
-      "community": 6,
+      "community": 3,
       "norm_label": "interpreter guard for subcommands"
     },
     {
@@ -1358,7 +1488,7 @@
       "source_location": "L631",
       "_origin": "ast",
       "id": "graphify_skill_for_update_and_cluster_only",
-      "community": 6,
+      "community": 3,
       "norm_label": "for --update and --cluster-only"
     },
     {
@@ -1368,7 +1498,7 @@
       "source_location": "L637",
       "_origin": "ast",
       "id": "graphify_skill_for_graphify_query",
-      "community": 6,
+      "community": 3,
       "norm_label": "for /graphify query"
     },
     {
@@ -1378,7 +1508,7 @@
       "source_location": "L649",
       "_origin": "ast",
       "id": "graphify_skill_for_graphify_add_and_watch",
-      "community": 6,
+      "community": 3,
       "norm_label": "for /graphify add and --watch"
     },
     {
@@ -1388,7 +1518,7 @@
       "source_location": "L655",
       "_origin": "ast",
       "id": "graphify_skill_for_the_commit_hook_and_native_claude_md_integration",
-      "community": 6,
+      "community": 3,
       "norm_label": "for the commit hook and native claude.md integration"
     },
     {
@@ -1398,7 +1528,7 @@
       "source_location": "L661",
       "_origin": "ast",
       "id": "graphify_skill_honesty_rules",
-      "community": 6,
+      "community": 3,
       "norm_label": "honesty rules"
     },
     {
@@ -3902,6 +4032,281 @@
       "target": "data_radioplaylistparsertest_radioplaylistparsertest_parsestherealradiom3uplaylist"
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L33",
+      "weight": 1.0,
+      "source": "scripts_generate_icons",
+      "target": "scripts_generate_icons_artwork_alpha",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L70",
+      "weight": 1.0,
+      "source": "scripts_generate_icons",
+      "target": "scripts_generate_icons_circle_mask",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L76",
+      "weight": 1.0,
+      "source": "scripts_generate_icons",
+      "target": "scripts_generate_icons_draw_tracked",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L87",
+      "weight": 1.0,
+      "source": "scripts_generate_icons",
+      "target": "scripts_generate_icons_fit_font",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L134",
+      "weight": 1.0,
+      "source": "scripts_generate_icons",
+      "target": "scripts_generate_icons_main",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L96",
+      "weight": 1.0,
+      "source": "scripts_generate_icons",
+      "target": "scripts_generate_icons_make_banner",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L64",
+      "weight": 1.0,
+      "source": "scripts_generate_icons",
+      "target": "scripts_generate_icons_rounded_mask",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "source": "scripts_generate_icons",
+      "target": "scripts_generate_icons_save_density",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "source": "scripts_generate_icons",
+      "target": "scripts_generate_icons_scaled_on_canvas",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L83",
+      "weight": 1.0,
+      "source": "scripts_generate_icons",
+      "target": "scripts_generate_icons_tracked_width",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L33",
+      "weight": 1.0,
+      "source": "scripts_generate_icons_artwork_alpha",
+      "target": "image",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L142",
+      "weight": 1.0,
+      "source": "scripts_generate_icons_main",
+      "target": "scripts_generate_icons_artwork_alpha",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L34",
+      "weight": 1.0,
+      "source": "scripts_generate_icons_rationale_34",
+      "target": "scripts_generate_icons_artwork_alpha",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L70",
+      "weight": 1.0,
+      "source": "scripts_generate_icons_circle_mask",
+      "target": "image",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L96",
+      "weight": 1.0,
+      "source": "scripts_generate_icons_make_banner",
+      "target": "image",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L64",
+      "weight": 1.0,
+      "source": "scripts_generate_icons_rounded_mask",
+      "target": "image",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "source": "scripts_generate_icons_save_density",
+      "target": "image",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "source": "scripts_generate_icons_scaled_on_canvas",
+      "target": "image",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L139",
+      "weight": 1.0,
+      "source": "scripts_generate_icons_main",
+      "target": "scripts_generate_icons_scaled_on_canvas",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L140",
+      "weight": 1.0,
+      "source": "scripts_generate_icons_main",
+      "target": "scripts_generate_icons_save_density",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L148",
+      "weight": 1.0,
+      "source": "scripts_generate_icons_main",
+      "target": "scripts_generate_icons_rounded_mask",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L152",
+      "weight": 1.0,
+      "source": "scripts_generate_icons_main",
+      "target": "scripts_generate_icons_circle_mask",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L125",
+      "weight": 1.0,
+      "source": "scripts_generate_icons_make_banner",
+      "target": "scripts_generate_icons_draw_tracked",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L91",
+      "weight": 1.0,
+      "source": "scripts_generate_icons_fit_font",
+      "target": "scripts_generate_icons_tracked_width",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L113",
+      "weight": 1.0,
+      "source": "scripts_generate_icons_make_banner",
+      "target": "scripts_generate_icons_fit_font",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L156",
+      "weight": 1.0,
+      "source": "scripts_generate_icons_main",
+      "target": "scripts_generate_icons_make_banner",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "scripts/java-home.sh",
@@ -4664,5 +5069,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "f1e90d89d7730905dabbb780667b07efa0215a2c"
+  "built_at_commit": "97738105f060a76b68db090669aac24667e93dd1"
 }
